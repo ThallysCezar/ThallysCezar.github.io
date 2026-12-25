@@ -54,6 +54,7 @@ h3 {
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
 ul,
@@ -114,10 +115,6 @@ section {
   background: var(--night);
 }
 
-.header a {
-  text-decoration: none;
-}
-
 .logo {
   margin-right: auto;
   font-family: var(--pixel);
@@ -131,8 +128,30 @@ section {
 }
 
 .navbar a {
-  padding: 10px 12px;
+  position: relative;
+  padding: 10px 12px 10px 18px;
   font-size: 16px;
+}
+
+/* menu cursor, like in an old game */
+.navbar a::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 6px);
+  width: 9px;
+  height: 12px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 33% 0, 33% 17%, 67% 17%, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 83%, 33% 83%, 33% 100%, 0 100%);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: transform 0.15s steps(3), opacity 0.15s steps(3);
+}
+
+.navbar a:hover::before,
+.navbar a.active::before {
+  opacity: 1;
+  transform: none;
 }
 
 .navbar a:hover,
@@ -188,38 +207,83 @@ section {
 }
 
 .btn {
+  --edge: #c1902f;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  padding: 0 24px;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px 6px;
   border: 0;
   background: var(--gold);
+  box-shadow: inset 0 -6px 0 var(--edge);
   clip-path: var(--notch);
   color: var(--night);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-}
-
-.btn:hover {
-  background: #fff8e7;
+  transition: transform 0.12s steps(3);
 }
 
 .btn-line {
+  --edge: var(--line);
   background: var(--raised);
   color: var(--ink);
 }
 
-.btn-line:hover {
+.btn:hover,
+.zoom:hover .btn {
+  --edge: #4b9a5b;
+  background: var(--leaf);
   color: var(--night);
+  transform: translateY(-4px);
+}
+
+/* pressed: the button sinks and loses its edge */
+.btn:active,
+.zoom:active .btn {
+  padding-bottom: 0;
+  box-shadow: none;
+  transform: translateY(2px);
 }
 
 /* the stepped corners would cut the outline */
-.btn:focus-visible {
+.btn:focus-visible,
+.zoom:focus-visible .btn {
   outline: 0;
   box-shadow: inset 0 0 0 4px var(--night), inset 0 0 0 7px #fff8e7;
+}
+
+.btn:hover .icon,
+.zoom:hover .icon,
+.social a:hover .icon {
+  animation: hop 0.5s steps(4) infinite;
+}
+
+.more:hover .icon,
+.all .btn:hover .icon {
+  animation-name: leave;
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes leave {
+  50% {
+    transform: translate(4px, -4px);
+  }
+}
+
+/* squares that jump out of a click */
+.spark {
+  position: fixed;
+  z-index: 30;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
 }
 
 /* Pixel art */
@@ -272,6 +336,11 @@ section {
   align-items: center;
   gap: 7px;
   padding: 8px 0;
+  font-weight: 600;
+}
+
+.social a:hover {
+  color: var(--gold);
 }
 
 /* Projects */
@@ -310,19 +379,88 @@ section {
   order: 2;
 }
 
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 4vw, 56px);
-}
-
 .visual {
   width: 100%;
   clip-path: var(--notch);
 }
 
-img.visual {
-  margin-bottom: 22px;
+/* play button and the message that follows it */
+.play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 54px;
+}
+
+.play p {
+  flex: 1 1 200px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.zoom {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--panel);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zoom img {
+  width: 100%;
+  transition: transform 0.3s steps(6);
+}
+
+.zoom:hover img {
+  transform: scale(1.05);
+}
+
+.zoom .btn {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+}
+
+.viewer {
+  width: min(1200px, 94vw);
+  max-width: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.viewer[open] {
+  animation: unfold 0.3s steps(6);
+}
+
+.viewer::backdrop {
+  background: rgba(5, 8, 24, 0.88);
+}
+
+.viewer img {
+  width: 100%;
+  clip-path: var(--notch);
+}
+
+.viewer form {
+  margin-top: 16px;
+  text-align: center;
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(48% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
 }
 
 .tags {
@@ -338,23 +476,8 @@ img.visual {
   font-size: 14px;
 }
 
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 0;
-  color: var(--leaf);
-  font-weight: 600;
-}
-
 .all {
   margin-top: 48px;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.all a {
-  color: var(--leaf);
 }
 
 /* Upload drawing: bars share the same scale (5 GB = full width) */
@@ -363,6 +486,11 @@ img.visual {
   gap: 28px;
   padding: clamp(24px, 4vw, 52px);
   background: var(--panel);
+}
+
+.bars {
+  display: grid;
+  gap: 28px;
 }
 
 .scale b {
@@ -400,15 +528,34 @@ img.visual {
   outline-offset: 4px;
 }
 
+.ram .empty {
+  visibility: hidden;
+}
+
 /* Architecture drawing */
 .shop {
   padding: clamp(12px, 2.5vw, 32px);
   background: var(--panel);
 }
 
-.shop svg {
+.shop > svg {
   display: block;
   width: 100%;
+  margin-bottom: 20px;
+}
+
+.shop rect.lit {
+  stroke: var(--gold);
+  stroke-width: 6;
+}
+
+.shop .packet {
+  display: none;
+  image-rendering: pixelated;
+}
+
+.shop .packet.sent {
+  display: block;
 }
 
 .shop text {
@@ -560,6 +707,10 @@ img.visual {
   image-rendering: pixelated;
 }
 
+.stack dl > div:hover img {
+  animation: hop 0.5s steps(4) infinite;
+}
+
 .stack dt {
   margin-bottom: 6px;
   font-family: var(--pixel);
@@ -638,10 +789,28 @@ img.visual {
 
 .footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 24px max(var(--gutter), calc((100vw - 1240px) / 2));
   background: #0a1412;
+}
+
+/* Blocks that appear while scrolling (the class is added by script.js) */
+.waiting {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.arrived {
+  animation: arrive 0.45s steps(7) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 /* 404 page */
@@ -684,13 +853,8 @@ img.visual {
   }
 
   .wide,
-  .pair,
   .about {
     grid-template-columns: 1fr;
-  }
-
-  .pair {
-    gap: 56px;
   }
 
   .flip .visual {
@@ -739,8 +903,14 @@ img.visual {
     gap: 24px;
   }
 
-  .upload {
+  .upload,
+  .bars {
     gap: 22px;
+  }
+
+  .zoom .btn {
+    left: 12px;
+    bottom: 12px;
   }
 
   .chunks i {
@@ -759,5 +929,11 @@ img.visual {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -7,4 +7,7 @@
 <symbol id="envelope" viewBox="0 0 24 24"><path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2v.511l-8 6.223-8-6.222V6h16zM4 18V9.044l7.386 5.745a.994.994 0 0 0 1.228 0L20 9.044 20.002 18H4z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><path d="M20 2H10c-1.103 0-2 .897-2 2v4H4c-1.103 0-2 .897-2 2v10c0 1.103.897 2 2 2h10c1.103 0 2-.897 2-2v-4h4c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zM4 20V10h10l.002 10H4zm16-6h-4v-4c0-1.103-.897-2-2-2h-4V4h10v10z"/></symbol>
 <symbol id="external" viewBox="0 0 24 24"><path d="m13 3 3.293 3.293-7 7 1.414 1.414 7-7L21 11V3z"/><path d="M19 19H5V5h7l-2-2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2v-5l-2-2v7z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 2h4v2h4v3h4v3h3v4h-3v3h-4v3h-4v2H6z"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M2 2h8v4H6v4H2zM14 2h8v8h-4V6h-4zM2 14h4v4h4v4H2zM18 14h4v8h-8v-4h4z"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M10 3h4v3h3v3h3v4h-4v-2h-2v10h-4V11H8v2H4V9h3V6h3z"/></symbol>
 </svg>

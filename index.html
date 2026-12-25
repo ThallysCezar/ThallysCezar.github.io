@@ -69,54 +69,62 @@
       <section class="projects" id="projects">
         <h2>Projetos</h2>
         <article class="project wide">
-          <div class="visual upload" role="img" aria-label="Um arquivo de 5 GB dividido em partes. Cada parte passa pelo servidor de 2 GB de memória e segue para o armazenamento.">
-            <div class="scale"><b>5 GB</b><span>arquivo, em partes</span><div class="chunks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="scale ram"><b>2 GB</b><span>memória do servidor</span><div class="chunks"><i class="now"></i></div></div>
-            <div class="scale"><b>S3</b><span>armazenamento, via MinIO</span><div class="chunks"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i></div></div>
+          <div class="visual upload">
+            <div class="bars" role="img" aria-label="Um arquivo de 5 GB dividido em partes. Cada parte passa pelo servidor de 2 GB de memória e segue para o armazenamento.">
+              <div class="scale"><b>5 GB</b><span>arquivo, em partes</span><div class="chunks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="scale ram"><b>2 GB</b><span>memória do servidor</span><div class="chunks"><i class="now"></i></div></div>
+              <div class="scale"><b>S3</b><span>armazenamento, via MinIO</span><div class="chunks"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i><i class="todo"></i></div></div>
+            </div>
+            <div class="play">
+              <button type="button" class="btn btn-line" data-play="upload" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Simular envio</button>
+              <p role="status" data-done="Pronto: os 5 GB chegaram ao armazenamento, uma parte por vez."></p>
+            </div>
           </div>
           <div>
             <h3>Upload de 5 GB com 2 GB de memória</h3>
             <p>Como receber um arquivo maior que a memória do servidor? A API recebe o arquivo em partes e envia cada uma para o armazenamento, sem carregar tudo de uma vez.</p>
             <p>O Redis evita processar a mesma parte duas vezes, e o RabbitMQ avisa quando é hora de juntar tudo.</p>
             <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>RabbitMQ</li><li>Redis</li><li>PostgreSQL</li><li>MinIO</li></ul>
-            <a class="more" href="https://github.com/ThallysCezar/Challenger-5GBs" target="_blank" rel="noopener" aria-label="Ver código: Upload de 5 GB">Ver código <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
+            <a class="btn btn-line more" href="https://github.com/ThallysCezar/Challenger-5GBs" target="_blank" rel="noopener" aria-label="Ver código: Upload de 5 GB">Ver código <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
           </div>
         </article>
         <article class="project wide flip">
           <div class="visual shop">
             <svg viewBox="0 0 560 330" role="img" aria-label="Arquitetura: o API Gateway recebe as chamadas e distribui para os serviços de usuários, produtos, pedidos e pagamentos, que trocam mensagens pelo RabbitMQ e usam o PostgreSQL por um serviço de banco de dados.">
               <g class="l"><path d="M280 74V104H77V128"/><path d="M280 74V104H212V128"/><path d="M280 74V104H347V128"/><path d="M280 74V104H482V128"/><path d="M77 176V214"/><path d="M212 176V214"/><path d="M347 176V214"/><path d="M482 176V214"/><path d="M280 254V280"/></g>
-              <rect x="180" y="26" width="200" height="48" rx="8" class="g"/><text x="280" y="56" class="w">API Gateway + JWT</text>
-              <rect x="20" y="128" width="115" height="48" rx="8" class="s"/><text x="77" y="158">usuários</text><rect x="155" y="128" width="115" height="48" rx="8" class="s"/><text x="212" y="158">produtos</text><rect x="290" y="128" width="115" height="48" rx="8" class="s"/><text x="347" y="158">pedidos</text><rect x="425" y="128" width="115" height="48" rx="8" class="s"/><text x="482" y="158">pagamentos</text>
-              <rect x="20" y="214" width="520" height="40" rx="8" class="q"/><text x="280" y="240">RabbitMQ</text>
-              <rect x="110" y="280" width="340" height="40" rx="8" class="s"/><text x="280" y="306">serviço de dados + PostgreSQL</text>
+              <rect data-node="gateway" x="180" y="26" width="200" height="48" class="g"/><text x="280" y="56" class="w">API Gateway + JWT</text>
+              <rect x="20" y="128" width="115" height="48" class="s"/><text x="77" y="158">usuários</text><rect x="155" y="128" width="115" height="48" class="s"/><text x="212" y="158">produtos</text><rect data-node="orders" x="290" y="128" width="115" height="48" class="s"/><text x="347" y="158">pedidos</text><rect data-node="payments" x="425" y="128" width="115" height="48" class="s"/><text x="482" y="158">pagamentos</text>
+              <rect data-node="queue" x="20" y="214" width="520" height="40" class="q"/><text x="280" y="240">RabbitMQ</text>
+              <rect data-node="database" x="110" y="280" width="340" height="40" class="s"/><text x="280" y="306">serviço de dados + PostgreSQL</text>
+              <image class="packet" href="img/pixel-letter.png" width="40" height="40" />
             </svg>
+            <div class="play">
+              <button type="button" class="btn btn-line" data-play="shop" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Simular compra</button>
+              <p role="status" data-done="Pronto: pedido e pagamento gravados pela fila."></p>
+            </div>
           </div>
           <div>
             <h3>E-commerce em microsserviços</h3>
             <p>Uma loja dividida em serviços de usuários, produtos, pedidos e pagamentos, com entrada única pelo API Gateway e descoberta de serviços pelo Eureka.</p>
             <p>Tem testes com JUnit e Mockito, integração contínua no GitHub Actions e arquivos para subir com Docker Compose ou Kubernetes.</p>
             <ul class="tags"><li>Java 17</li><li>Spring Cloud</li><li>RabbitMQ</li><li>PostgreSQL</li><li>JWT</li><li>Docker</li><li>Kubernetes</li></ul>
-            <a class="more" href="https://github.com/ThallysCezar/Project-Ecommerce-Microsservices" target="_blank" rel="noopener" aria-label="Ver código: E-commerce em microsserviços">Ver código <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
+            <a class="btn btn-line more" href="https://github.com/ThallysCezar/Project-Ecommerce-Microsservices" target="_blank" rel="noopener" aria-label="Ver código: E-commerce em microsserviços">Ver código <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
           </div>
         </article>
-        <div class="pair">
-          <article class="project">
-            <img class="visual" src="img/orquestra.webp" alt="Tela do Orquestra com agentes em um quadro e um pedido de permissão esperando aprovação" width="1200" height="570" loading="lazy" />
+        <article class="project wide">
+          <button type="button" class="visual zoom" data-zoom>
+            <img src="img/orquestra.webp" alt="Tela do Orquestra com agentes em um quadro e um pedido de permissão esperando aprovação" width="1200" height="570" loading="lazy" />
+            <span class="btn btn-line"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#zoom"></use></svg> Ampliar tela</span>
+          </button>
+          <div>
             <h3>Orquestra</h3>
-            <p>App para Windows e Linux que coloca vários agentes de código em um quadro visual. Eles trocam mensagens por MCP, e cada mensagem pode esperar a minha aprovação. Está em teste.</p>
+            <p>Um app para coordenar vários agentes de IA ao mesmo tempo, como Claude Code, Antigravity e OpenCode. Cada um roda em um terminal no quadro, e o Maestro divide o trabalho entre eles.</p>
+            <p>Eles conversam por MCP, cada agente que escreve código usa seu próprio Git worktree, e tudo que precisa da minha aprovação cai em uma fila só. Está em teste no Windows e no Linux.</p>
             <ul class="tags"><li>TypeScript</li><li>Electron</li><li>React</li><li>SQLite</li><li>MCP</li></ul>
-            <a class="more" href="https://github.com/ThallysCezar/Orquestrador-app" target="_blank" rel="noopener" aria-label="Ver e baixar: Orquestra">Ver e baixar <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
-          </article>
-          <article class="project">
-            <img class="visual" src="img/checkin.webp" alt="Tela de ponto com os botões Check-in e Check-out" width="1200" height="570" loading="lazy" />
-            <h3>Check-in de funcionários</h3>
-            <p>Registro de entrada e saída com cálculo das horas e painel para gestores. Cada registro vira um evento no RabbitMQ. Desenvolvido como desafio técnico.</p>
-            <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Angular</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Docker</li></ul>
-            <a class="more" href="https://github.com/ThallysCezar/Sistema-de-Checkin-de-Funcionarios" target="_blank" rel="noopener" aria-label="Ver código: Check-in de funcionários">Ver código <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
-          </article>
-        </div>
-        <p class="all"><a href="https://thallyscezar.github.io/meus-projetos/">Ver todos os meus projetos</a></p>
+            <a class="btn btn-line more" href="https://github.com/ThallysCezar/Orquestrador-app" target="_blank" rel="noopener" aria-label="Ver e baixar: Orquestra">Ver e baixar <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <p class="all"><a class="btn" href="https://thallyscezar.github.io/meus-projetos/">Ver todos os meus projetos <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a></p>
       </section>
 
       <section class="experience" id="experience">
@@ -235,8 +243,13 @@
 
     <footer class="footer">
       <p>&copy; 2026 Thallys Cézar</p>
-      <a href="#home">Voltar ao topo</a>
+      <a href="#home" class="btn btn-line"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#up"></use></svg> Voltar ao topo</a>
     </footer>
+
+    <dialog class="viewer" aria-label="Orquestra">
+      <img src="img/orquestra.webp" alt="Tela do Orquestra com agentes em um quadro e um pedido de permissão esperando aprovação" width="1200" height="570" loading="lazy" />
+      <form method="dialog"><button class="btn"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#close"></use></svg> Fechar</button></form>
+    </dialog>
 
     <script src="js/script.js"></script>
   </body>
