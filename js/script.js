@@ -181,6 +181,77 @@ document.querySelectorAll('[data-play]').forEach((button) => {
     visual.addEventListener('click', play);
 });
 
+/* One round of the Game Quiz project */
+function createQuiz(panel) {
+    const { q: questions, right, wrong, end, again } = JSON.parse(panel.dataset.quiz);
+    const score = panel.querySelector('.score b');
+    const ask = panel.querySelector('.ask');
+    const buttons = [...panel.querySelectorAll('.options .btn')];
+    const result = panel.querySelector('.result');
+    let current = 0;
+    let points = 0;
+    let state = 'asking';
+
+    function show(index) {
+        current = index;
+        state = 'asking';
+        panel.classList.remove('answered');
+        ask.textContent = questions[index].ask;
+        result.textContent = '';
+        buttons.forEach((button, i) => {
+            button.className = 'btn btn-line';
+            button.textContent = questions[index].options[i];
+        });
+    }
+
+    async function answer(choice) {
+        const { correct, options } = questions[current];
+        const isRight = choice === correct;
+
+        state = 'waiting';
+        panel.classList.add('answered');
+        points += isRight ? 100 : 0;
+        score.textContent = points;
+        buttons[choice].classList.add('wrong');
+        buttons[correct].classList.remove('wrong');
+        buttons[correct].classList.add('right');
+        result.textContent = isRight ? right : wrong + options[correct] + '.';
+
+        /* time to read the answer, also with reduced motion */
+        await new Promise((resolve) => setTimeout(resolve, isRight ? 1500 : 2600));
+
+        if (current + 1 < questions.length) {
+            show(current + 1);
+            return;
+        }
+
+        state = 'over';
+        panel.classList.remove('answered');
+        ask.textContent = end;
+        result.textContent = `${points} / ${questions.length * 100} ${panel.querySelector('.score i').textContent}`;
+        buttons.forEach((button, i) => { button.className = i > 0 ? 'btn gone' : 'btn'; });
+        buttons[0].textContent = again;
+
+        if (buttons.includes(document.activeElement) || document.activeElement === document.body) {
+            buttons[0].focus({ preventScroll: true });
+        }
+    }
+
+    buttons.forEach((button, i) => {
+        button.addEventListener('click', () => {
+            if (state === 'asking') {
+                answer(i);
+            } else if (state === 'over') {
+                points = 0;
+                score.textContent = 0;
+                show(0);
+            }
+        });
+    });
+}
+
+document.querySelectorAll('[data-quiz]').forEach(createQuiz);
+
 /* Enlarged project screen */
 const viewer = document.querySelector('.viewer');
 
