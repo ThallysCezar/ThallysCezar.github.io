@@ -1,14 +1,12 @@
 # Portfólio
 
-Este é o meu portfólio, onde apresento informações sobre mim, as tecnologias que domino e os projetos que realizei. Usei alguns exemplos da internet como base e adaptei ao meu gosto.
-
+Este é o meu portfólio, onde apresento informações sobre mim, as tecnologias que domino e os projetos que realizei.
 O site está publicado em [thallyscezar.github.io](https://thallyscezar.github.io/), em português, com versão em inglês em [thallyscezar.github.io/en](https://thallyscezar.github.io/en/).
 
 ## Tecnologias
 
 - HTML e CSS
-- JavaScript, usado para o menu, as animações e o botão de copiar o e-mail
-- [Typed.js](https://github.com/mattboldt/typed.js), para o texto digitado da página inicial
+- JavaScript, usado para o menu, o desenho animado da página inicial e o botão de copiar o e-mail
 
 ## Organização
 
@@ -16,7 +14,7 @@ O site está publicado em [thallyscezar.github.io](https://thallyscezar.github.i
 - `en/index.html`: página em inglês
 - `Css/`, `js/`, `img/` e `assets/`: arquivos usados pelas duas páginas
 
-Ao mudar um texto, atualize as duas páginas.
+Ao mudar um texto, atualize as duas páginas. Os currículos ficam em `assets/CV/`, um em cada idioma.
 
 ## Como rodar
 
