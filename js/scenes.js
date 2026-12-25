@@ -149,25 +149,28 @@ function drawCast(ctx, frame, x, y) {
     ctx.drawImage(cast, frame * CAST.w, 0, CAST.w, CAST.h, Math.round(x), Math.round(y), CAST.w, CAST.h);
 }
 
-/* Opening: his house at night. He plays by the big window, the computer is on in the attic
+/* Opening: his house at night. He plays by the big window, his shield hangs on the wall
    and the castle stands behind */
 function createHouse(w, h) {
     /* on narrow screens the house goes under the text instead of beside it */
     const stacked = w < 287;
     const ground = h - (stacked ? 24 : 32);
     const wide = w >= 430;
-    const house = { w: 126, h: 76, roof: 48 };
-    house.x = stacked ? Math.round((w - house.w) / 2) : w - house.w - (wide ? 62 : 14);
+    /* where there is room, the house is wider and has a desk with his laptop */
+    const office = stacked ? w >= 170 : w >= 340;
+    const house = { w: office ? 156 : 126, h: 76, roof: 48 };
+    house.x = stacked ? Math.round((w - house.w) / 2) : w - house.w - (wide ? 60 : office ? 9 : 14);
     house.y = ground - house.h;
     const top = house.y - house.roof;
 
     /* the big window shows the living room */
-    const view = { x: house.x + 6, y: house.y + 8, w: 114, h: 58 };
+    const view = { x: house.x + 6, y: house.y + 8, w: house.w - 12, h: 58 };
     const floor = view.y + view.h - 20;
     const tv = { x: view.x + 4, y: floor - 25, w: 50, h: 31 };
-    const seat = { x: view.x + view.w - CAST.w + 2, y: floor - 25 };
-    const attic = { x: house.x + 42, y: house.y - 34, w: 42, h: 28 };
-    const chimney = { x: house.x + 98, y: top - 4 };
+    const seat = { x: view.x + 60, y: floor - 25 };
+    const desk = { x: view.x + 118, y: floor + 3, w: 24 };
+    const attic = { x: house.x + house.w / 2 - 21, y: house.y - 34, w: 42, h: 28 };
+    const chimney = { x: house.x + house.w - 28, y: top - 4 };
 
     /* A shield with a winged bird, a tribute to the adventure games he likes */
     function drawShield(ctx, x, y) {
@@ -319,7 +322,7 @@ function createHouse(w, h) {
         paint(ctx, '#5a1824', x - 7, y - 2, house.w + 14, 2);
         paint(ctx, '#0b0f14', x - 7, y, house.w + 14, 1);
 
-        /* attic window, where the computer is */
+        /* gable with the shield on the wall */
         for (let row = 0; row < 11; row++) {
             const half = 5 + row * 2;
             paint(ctx, '#0b0f14', attic.x + 20 - half, attic.y - 14 + row, half * 2 + 2, 1);
@@ -328,11 +331,18 @@ function createHouse(w, h) {
 
         paint(ctx, '#0b0f14', attic.x - 5, attic.y - 4, attic.w + 10, attic.h + 8);
         paint(ctx, '#e3d3ae', attic.x - 4, attic.y - 3, attic.w + 8, attic.h + 6);
-        paint(ctx, '#7a4c2c', attic.x - 2, attic.y - 2, attic.w + 4, attic.h + 4);
-        paint(ctx, '#d9a14e', attic.x, attic.y, attic.w, attic.h);
-        paint(ctx, '#0b0f14', attic.x + 2, attic.y + 1, 38, 24);
-        paint(ctx, '#3f4554', attic.x + 3, attic.y + 2, 36, 22);
-        paint(ctx, '#a8713f', attic.x, attic.y + 25, attic.w, 3);
+        paint(ctx, '#c9b68c', attic.x - 4, attic.y - 3, attic.w + 8, 2);
+        [attic.x - 4, attic.x + attic.w + 1].forEach((post) => paint(ctx, '#7a4c2c', post, attic.y - 3, 3, attic.h + 6));
+        paint(ctx, '#7a4c2c', attic.x - 4, attic.y + attic.h + 1, attic.w + 8, 2);
+        drawShield(ctx, attic.x + 13, attic.y + 4);
+
+        /* a lamp on each side of the shield */
+        [attic.x + 4, attic.x + attic.w - 7].forEach((lamp) => {
+            paint(ctx, '#f0dfae', lamp - 2, attic.y + 6, 7, 11);
+            paint(ctx, '#0b0f14', lamp - 1, attic.y + 7, 5, 9);
+            paint(ctx, '#ffd76b', lamp, attic.y + 9, 3, 5);
+            paint(ctx, '#fff8e7', lamp + 1, attic.y + 10, 1, 3);
+        });
 
         /* living room */
         paint(ctx, '#0b0f14', view.x - 3, view.y - 3, view.w + 6, view.h + 6);
@@ -344,8 +354,8 @@ function createHouse(w, h) {
         }
 
         paint(ctx, '#6b4428', view.x, floor + 8, view.w, view.h - (floor + 8 - view.y));
-        paint(ctx, '#2a4a7a', tv.x + 34, floor + 15, view.w - 40, 5);
-        paint(ctx, '#f4c95d', tv.x + 37, floor + 18, view.w - 46, 1);
+        paint(ctx, '#2a4a7a', tv.x + 34, floor + 15, 74, 5);
+        paint(ctx, '#f4c95d', tv.x + 37, floor + 18, 68, 1);
 
         paint(ctx, '#0b0f14', tv.x - 3, floor + 6, tv.w + 4, 13);
         paint(ctx, '#8a5a35', tv.x - 2, floor + 7, tv.w + 2, 11);
@@ -356,6 +366,19 @@ function createHouse(w, h) {
         paint(ctx, '#3f4554', tv.x, tv.y, tv.w, tv.h);
         paint(ctx, '#0b0f14', tv.x + 2, tv.y + 2, 46, 27);
         drawCube(ctx, tv.x + 34, tv.y - 10);
+
+        if (office) {
+            const { x: left, y: board, w: size } = desk;
+            [left + 1, left + size - 4].forEach((leg) => {
+                paint(ctx, '#0b0f14', leg - 1, board + 3, 5, 15);
+                paint(ctx, '#7a4c2c', leg, board + 3, 3, 14);
+            });
+            paint(ctx, '#0b0f14', left - 1, board - 1, size + 2, 5);
+            paint(ctx, '#a8713f', left, board, size, 3);
+            paint(ctx, '#0b0f14', left + 1, board - 18, 22, 16);
+            paint(ctx, '#5b6376', left + 2, board - 17, 20, 14);
+            paint(ctx, '#93a9c4', left + 1, board - 2, 22, 2);
+        }
 
         paint(ctx, '#a8713f', view.x - 5, view.y + view.h + 2, view.w + 10, 3);
         paint(ctx, '#0b0f14', view.x - 5, view.y + view.h + 5, view.w + 10, 1);
@@ -375,7 +398,7 @@ function createHouse(w, h) {
         if (stacked) {
             drawMoon(ctx, house.x + 13, top - 9, 8);
         } else {
-            drawMoon(ctx, house.x + 104, Math.max(top - 48, 20), 14);
+            drawMoon(ctx, house.x + house.w - 22, Math.max(top - 48, 20), 14);
         }
 
         drawHills(ctx, w, h, '#1c3763', ground - 26, 6, 38);
@@ -412,51 +435,47 @@ function createHouse(w, h) {
         /* his things in the garden */
         if (stacked) {
             const left = Math.max(house.x - 28, 1);
-            drawShield(ctx, left, ground - 7);
-            drawPot(ctx, left + 22, ground + 4);
+            drawPot(ctx, left + 2, ground + 2);
+            drawPot(ctx, left + 15, ground + 5);
             drawChest(ctx, Math.min(house.x + house.w + 4, w - 24), ground);
         } else {
             const step = w * 0.5 - 20;
             const from = Math.round(w * 0.06);
             drawSword(ctx, from + 16, ground + 12);
             drawChest(ctx, Math.round(from + step * 0.36), ground - 1);
-            drawShield(ctx, Math.round(from + step * 0.36) + 27, ground - 7);
             drawPot(ctx, Math.round(from + step * 0.72), ground + 2);
             drawPot(ctx, Math.round(from + step * 0.72) + 13, ground + 5);
         }
     }
 
-    /* The program on the monitor is typed line by line */
+    /* The program on the laptop is typed line by line */
     const CODE = [
-        [[0, 6, '#c792ea'], [7, 9, '#f4c95d'], [17, 2, '#dfe8f2']], [[3, 5, '#e5555b'], [9, 8, '#7bd389']],
-        [[3, 4, '#c792ea'], [8, 6, '#5aa9e6'], [15, 8, '#ff9d3d']], [[6, 6, '#5aa9e6'], [13, 11, '#7bd389']],
-        [[6, 3, '#c792ea'], [10, 7, '#dfe8f2']], [[9, 8, '#5aa9e6'], [18, 5, '#ff9d3d']],
-        [[3, 1, '#dfe8f2']], [[0, 11, '#5c719c']], [[0, 1, '#dfe8f2']]
+        [[0, 4, '#c792ea'], [5, 5, '#f4c95d']], [[2, 3, '#e5555b'], [6, 4, '#7bd389']],
+        [[2, 5, '#5aa9e6'], [8, 4, '#ff9d3d']], [[4, 3, '#5aa9e6'], [8, 5, '#7bd389']],
+        [[2, 1, '#dfe8f2']], [[0, 7, '#5c719c']], [[0, 1, '#dfe8f2']]
     ];
 
     function drawCode(ctx, t) {
-        const x = attic.x + 5;
-        const y = attic.y + 3;
-        const typed = t * 14 + 200;
-        const row = Math.floor(typed / 27);
-        const first = Math.max(row - 5, 0);
+        const x = desk.x + 3;
+        const y = desk.y - 16;
+        const typed = t * 9 + 100;
+        const row = Math.floor(typed / 16);
+        const first = Math.max(row - 3, 0);
 
-        paint(ctx, '#0f1420', x, y, 32, 20);
-        paint(ctx, '#1b2336', x, y, 4, 20);
+        paint(ctx, '#0f1420', x, y, 18, 12);
 
-        for (let i = 0; i < 6 && first + i <= row; i++) {
-            const limit = first + i === row ? typed % 27 : 27;
-            const line = y + 2 + i * 3;
+        for (let i = 0; i < 4 && first + i <= row; i++) {
+            const limit = first + i === row ? typed % 16 : 16;
+            const line = y + 1 + i * 3;
 
-            paint(ctx, '#5c719c', x + 1, line, 2, 2);
             CODE[(first + i) % CODE.length].forEach(([from, size, color]) => {
                 if (from < limit) {
-                    paint(ctx, color, x + 6 + from, line, Math.ceil(Math.min(size, limit - from)), 2);
+                    paint(ctx, color, x + 2 + from, line, Math.ceil(Math.min(size, limit - from)), 2);
                 }
             });
 
             if (first + i === row && Math.floor(t * 3) % 2) {
-                paint(ctx, '#fff8e7', x + 6 + Math.min(limit, 25), line, 1, 2);
+                paint(ctx, '#fff8e7', x + 2 + Math.min(limit, 14), line, 1, 2);
             }
         }
     }
@@ -536,8 +555,11 @@ function createHouse(w, h) {
         drawBack,
         draw(ctx, t, hits) {
             drawSmoke(ctx, t);
-            drawCode(ctx, t);
             drawGame(ctx, t);
+
+            if (office) {
+                drawCode(ctx, t);
+            }
 
             /* he jumps on the seat when the scene is clicked */
             const jump = Math.min((t - hits.last) / 0.5, 1);
