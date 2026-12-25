@@ -1,31 +1,35 @@
-# Portfolio
+# Portfólio
 
-This is my project portfolio, where I present information about myself, the technologies I master and the projects I have carried out. It's a place where I can showcase my skills and experience in the field of development. I took some examples from the internet and made it more comfortable for me.
+Este é o meu portfólio, onde apresento informações sobre mim, as tecnologias que domino e os projetos que realizei. Usei alguns exemplos da internet como base e adaptei ao meu gosto.
 
-## Contents
-The Project Portfolio contains the following elements
+O site está publicado em [thallyscezar.github.io](https://thallyscezar.github.io/), em português, com versão em inglês em [thallyscezar.github.io/en](https://thallyscezar.github.io/en/).
 
-## Description:
-In this project, I present an overview about myself, my technical skills and the projects I have worked and am working on!
+## Tecnologias
 
-## Technologies used
-    1. HTML&CSS
-    2. JavaScript, used more to perform some dynamism on the site, in addition to generating some animations with some other libraries.
+- HTML e CSS
+- JavaScript, usado para o menu, as animações e o botão de copiar o e-mail
+- [Typed.js](https://github.com/mattboldt/typed.js), para o texto digitado da página inicial
 
-## Organization
-The files are structured in a clear and organised way to facilitate navigation and understanding of the project.
+## Organização
 
-### How to run the project
-The site is published at [thallyscezar.github.io](https://thallyscezar.github.io/).
+- `index.html`: página em português
+- `en/index.html`: página em inglês
+- `Css/`, `js/`, `img/` e `assets/`: arquivos usados pelas duas páginas
 
-To run it on your machine, clone the repository, start a local server in its folder and open http://localhost:8000:
+Ao mudar um texto, atualize as duas páginas.
+
+## Como rodar
+
+Clone o repositório, inicie um servidor local na pasta e abra http://localhost:8000:
 
 ```
 python3 -m http.server 8000
 ```
 
-### Contribute
-Contributions are welcome! If you'd like to contribute to the project, feel free to open an issue or submit a pull request. I will be happy to review your suggestions and improvements.
+## Contribuições
 
-### Contact me
-If you have any questions or suggestions, please contact me at the following email address: thalys_cezar@hotmail.com
+Contribuições são bem-vindas! Abra uma issue ou envie um pull request com sugestões e melhorias.
+
+## Contato
+
+Em caso de dúvidas ou sugestões, escreva para thalys_cezar@hotmail.com.

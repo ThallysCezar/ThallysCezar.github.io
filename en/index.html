@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thallys Cézar | Java Backend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Thallys Cézar, backend developer working with Java and Spring Boot. Projects, experience, skills and contact."
+    />
+    <link rel="canonical" href="https://thallyscezar.github.io/en/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://thallyscezar.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://thallyscezar.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://thallyscezar.github.io/" />
+    <link rel="icon" href="../img/icone.png" />
+    <meta name="theme-color" content="#1f242d" />
+
+    <!-- link preview (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thallyscezar.github.io/en/" />
+    <meta property="og:title" content="Thallys Cézar | Java Backend Developer" />
+    <meta
+      property="og:description"
+      content="Backend developer working with Java and Spring Boot. Projects, experience, skills and contact."
+    />
+    <meta property="og:image" content="https://thallyscezar.github.io/img/preview-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../Css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <a href="#home" class="logo">Portfolio</a>
+
+      <div class="language" role="group" aria-label="Language">
+        <a href="../" lang="pt-BR" hreflang="pt-BR" aria-label="PT, português">PT</a>
+        <a href="./" class="active" aria-current="true" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </div>
+
+      <button
+        type="button"
+        id="menu-icon"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="navbar"
+      >
+        <svg class="icon icon-open" aria-hidden="true"><use href="../img/icons.svg#menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"></use></svg>
+      </button>
+
+      <nav class="navbar" id="navbar">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+    <!-- Home section -->
+    <section class="home" id="home">
+      <div class="home-content">
+        <p class="subtitle">Hello, It's Me</p>
+        <h1>Thallys Cézar</h1>
+        <p class="subtitle">And I'm a <span
+            class="multiple-text"
+            data-strings='["Backend Developer with Spring Boot", "Frontend Developer with React", "Pixel art enthusiast"]'
+            >Backend Developer with Spring Boot</span
+          ></p>
+        <p>
+          I am a person who is passionate about programming and technology. I
+          have experience in back-end programming, working with Java and Spring
+          Boot. I'm currently shifting my focus towards Java with Spring Boot,
+          building proficiency in this technology stack. While I do have
+          experience in C#, .NET, and ASP.NET Core MVC, my primary concentration
+          now lies in Java with Spring Boot. Additionally, I've expanded my
+          skill set to include JUnit and Mockito for unit testing, Docker for
+          containerization, RabbitMQ for messaging frameworks, and Azure for
+          version control. I've also adopted Agile methodologies such as Scrum.
+          Furthermore, I possess front-end programming skills encompassing
+          HTML5, CSS3, and JavaScript, and I'm well-versed in frameworks like
+          Bootstrap, Bulma, and React. Notably, I also maintain expertise in C++
+          for projects involving ESP32 programming.
+        </p>
+        <div class="social-media">
+          <a href="https://github.com/thallyscezar" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#github"></use></svg></a>
+          <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#linkedin"></use></svg></a>
+          <a href="https://www.facebook.com/thallys.cezar/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#meta"></use></svg></a>
+          <a href="https://www.instagram.com/thallyscezar/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#instagram"></use></svg></a>
+        </div>
+        <a href="../assets/CV/curriculo.pdf" download="curriculo-thallys-cezar.pdf" class="btn">Download CV (in Portuguese)</a>
+      </div>
+      <div class="home-img">
+        <img src="../img/home.webp" alt="Thallys Cézar" width="1000" height="1333" fetchpriority="high" />
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section class="about" id="about">
+      <div class="about-img">
+        <img src="../img/about.webp" alt="Thallys Cézar smiling" width="1000" height="1333" loading="lazy" />
+      </div>
+
+      <div class="about-content">
+        <h2 class="heading">About <span>Me</span></h2>
+        <h3>Backend Developer</h3>
+        <p>
+          I'm deeply committed to enhancing my proficiency in Java, with a
+          special focus on Spring Boot. Currently, I'm diligently honing my
+          skills by delving into areas such as unit testing, mastering the
+          intricacies of JWT, and exploring the capabilities of JasperReports,
+          among other technologies commonly employed within the Java Spring Boot
+          ecosystem.
+        </p>
+        <p>
+          I have a genuine passion for delving deeper into the realm of back-end
+          development, as it's the domain where I've discovered my true calling.
+          You see, I've come to recognize that my strengths lie more in the
+          logical and systematic aspects of coding, rather than the creative
+          side (although I do enjoy some pixel art and games in that style).
+          Additionally, I have expanded my horizons to encompass C#, .NET, and
+          ASP.NET Core MVC, actively seeking fresh challenges in the
+          ever-evolving landscape of programming.
+        </p>
+        <p>
+          On a personal note, I am an avid enthusiast of anime and manga, and I
+          find immense joy in immersing myself in these diverse and captivating
+          realms.
+        </p>
+      </div>
+    </section>
+
+    <!-- Education section -->
+    <section class="education" id="education">
+      <h2 class="heading">My <span>Journey</span></h2>
+
+      <div class="education-row">
+        <div class="education-column">
+          <h3 class="title">Education</h3>
+
+          <div class="education-box">
+            <div class="education-content">
+              <div class="content">
+                <div class="year">
+                  <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#calendar"></use></svg> 2022 - 2024
+                </div>
+                <h3>Systems Analysis and Development - UNINASSAU</h3>
+                <p>
+                  The Systems Analysis and Development course at Uninassau is a
+                  higher education course that enables students to analyse,
+                  design, document, test and implement computer systems.
+                </p>
+              </div>
+            </div>
+
+            <div class="education-content">
+              <div class="content">
+                <div class="year">
+                  <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#calendar"></use></svg> 2020 - 2022
+                </div>
+                <h3>Electronics Technician - IFPE</h3>
+                <p>
+                  The Electronics Engineering course at IFPE provides training
+                  in the repair and maintenance of electronic equipment and the
+                  design of electronic circuit devices.
+                </p>
+              </div>
+            </div>
+
+            <div class="education-content">
+              <div class="content">
+                <div class="year">
+                  <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#calendar"></use></svg> 2009 - 2016
+                </div>
+                <h3>School - Colégio Militar do Recife</h3>
+                <p>
+                  I studied at the Colégio Militar do Recife from primary school
+                  to high school. It was an amazing and enriching educational
+                  journey.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="education-column">
+          <h3 class="title">Experience</h3>
+          <div class="education-box">
+            <div class="education-content">
+              <div class="content">
+                <div class="year">
+                  <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#calendar"></use></svg> 04/2020 - 08/2020
+                </div>
+                <h3>IMPACTA TELECOM - RECIFE</h3>
+                <p>
+                  A remarkable experience I had was working at Intelbras, where
+                  I carried out the preventive and corrective correction of
+                  equipment such as nobreaks, telephone exchanges, Wi-Fi
+                  routers, among others. Also assisted in maintenance and
+                  provided technical support on electronic equipment. It was an
+                  enriching opportunity to develop my technical skills.
+                </p>
+              </div>
+            </div>
+
+            <div class="education-content">
+              <div class="content">
+                <div class="year">
+                  <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#calendar"></use></svg> 09/2020 - 02/2021
+                </div>
+                <h3>Scholarship for programming in C++ arduino</h3>
+                <p>
+                  An enriching experience I had was participating in an
+                  extension scholarship through IFPE and working in an external
+                  company for 3 months. During this time, I had the opportunity
+                  to assemble printed circuit boards (PCBs), program Arduino and
+                  ESP32 using the C++ language, as well as correct and maintain
+                  PCBs (layout and schematic). It was rewarding to develop my
+                  programming skills, especially with Arduino and ESP32.
+                </p>
+              </div>
+            </div>
+
+            <div class="education-content">
+              <div class="content">
+                <div class="year">
+                  <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#calendar"></use></svg> 10/2022 - Currently
+                </div>
+                <h3>Studying and Developing Java with Spring Boot</h3>
+                <p>
+                  I started with a focus on VTEX, particularly VTEX IO. I
+                  worked on integrating e-commerce platforms using React for
+                  dynamic user interfaces. Subsequently, I gained proficiency in
+                  C# and ASP.NET, specifically in managing SQL Server databases.
+                  Recently, I've shifted my focus, totally diving into Spring
+                  Boot with Java. In this realm, I've been actively engaged in
+                  writing REST APIs and implementing vital testing procedures.
+                  My toolkit includes tools like Forks and DBeaver for
+                  PostgreSQL database management. I've also ventured into report
+                  generation using JasperReports and dabbled in utilizing Azure
+                  services for application hosting and scalability. This journey
+                  has been a continuous source of valuable learning and has
+                  significantly enhanced my development skills.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills section -->
+    <section class="skills" id="skills">
+      <h2 class="heading">My <span>Skills</span></h2>
+
+      <div class="skills-row">
+        <div class="skills-column">
+          <h3 class="title">Coding Skills</h3>
+
+          <div class="skills-box">
+            <div class="skills-content">
+              <div class="progress">
+                <h3>Java + SpringBoot<span>90%</span></h3>
+                <div class="bar"><span style="width: 90%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>HTML &amp; CSS<span>80%</span></h3>
+                <div class="bar"><span style="width: 80%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>C# <span>70%</span></h3>
+                <div class="bar"><span style="width: 70%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>React <span>60%</span></h3>
+                <div class="bar"><span style="width: 60%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>JavaScript <span>50%</span></h3>
+                <div class="bar"><span style="width: 50%"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-column">
+          <h3 class="title">Professional Skills</h3>
+
+          <div class="skills-box">
+            <div class="skills-content">
+              <div class="progress">
+                <h3>Backend Development <span>90%</span></h3>
+                <div class="bar"><span style="width: 90%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>Frontend Development <span>70%</span></h3>
+                <div class="bar"><span style="width: 70%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>Programming arduino in C++ <span>70%</span></h3>
+                <div class="bar"><span style="width: 70%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>VTEX IO Development <span>50%</span></h3>
+                <div class="bar"><span style="width: 50%"></span></div>
+              </div>
+
+              <div class="progress">
+                <h3>Programming in Language C <span>65%</span></h3>
+                <div class="bar"><span style="width: 65%"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services section -->
+    <section class="services" id="services">
+      <h2 class="heading">My <span>Services</span></h2>
+
+      <div class="services-container">
+        <div class="services-box">
+          <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#code"></use></svg>
+          <h3>BackEnd Development</h3>
+          <p>
+            I offer my services as a seasoned backend developer, specializing in
+            Java and Spring Boot.
+          </p>
+        </div>
+
+        <div class="services-box">
+          <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#graphql"></use></svg>
+          <h3>FrontEnd Development</h3>
+          <p>
+            I offer services as a Front-End developer with experience in React,
+            JavaScript, TypeScript, Angular, HTML &amp; CSS, TailwindCSS and SCSS.
+          </p>
+        </div>
+
+        <div class="services-box">
+          <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#mouse"></use></svg>
+          <h3>Electronics Technician</h3>
+          <p>
+            I offer services related to Arduino and C++, including electronics,
+            motherboard assembly and preventive maintenance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio section -->
+    <section class="portfolio" id="portfolio">
+      <h2 class="heading">Latest <span>Projects</span></h2>
+
+      <div class="portfolio-container">
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="../img/project1.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>Car Rental Application</h3>
+            <p>
+              CRUD developed using ASP.NET Core MVC, RazorPages, MySQL, and Entity Framework Core technologies.
+            </p>
+            <a href="https://github.com/ThallysCezar/System-manager-ASP.NETCore" target="_blank" rel="noopener" aria-label="View on GitHub: Car Rental Application"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="../img/project2.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>GameChess</h3>
+            <p>
+              C# program that allows you to play chess in console mode.
+            </p>
+            <a href="https://github.com/ThallysCezar/GameChess" target="_blank" rel="noopener" aria-label="View on GitHub: GameChess"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="../img/project3.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>Project Nina</h3>
+            <p>
+              CRUD application with a login screen, authentication and consumption of a fake API in Angular.
+            </p>
+            <a href="https://github.com/ThallysCezar/App_Nina" target="_blank" rel="noopener" aria-label="View on GitHub: Project Nina"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="../img/project4.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>DS Meta</h3>
+            <p>
+              Site built using technologies: HTML, CSS, TypeScript, React, Java and Spring Boot, hosted on Heroku and Netlify.
+            </p>
+            <a href="https://github.com/ThallysCezar/project-devsuperior-spring-react" target="_blank" rel="noopener" aria-label="View on GitHub: DS Meta"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="../img/project5.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>ReciclaRec</h3>
+            <p>
+              This project was made with React, Bootstrap and React-Icons. Hosted on Netlify.
+            </p>
+            <a href="https://github.com/ThallysCezar/FaculdadeReciclaRec" target="_blank" rel="noopener" aria-label="View on GitHub: ReciclaRec"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="../img/project6.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>Game MataMosquito</h3>
+            <p>
+              Project in JavaScript, HTML and CSS, using resources from an online course.
+            </p>
+            <a href="https://github.com/ThallysCezar/Game_MataMosquito" target="_blank" rel="noopener" aria-label="View on GitHub: Game MataMosquito"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact section -->
+    <section class="contact" id="contact">
+      <h2 class="heading">Contact <span>Me!</span></h2>
+      <div class="contact-content">
+        <p>Send me an email or a message on LinkedIn.</p>
+        <p class="contact-email" id="contact-email">thalys_cezar@hotmail.com</p>
+        <div class="contact-actions">
+          <a href="mailto:thalys_cezar@hotmail.com" class="btn"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#envelope"></use></svg> Send email</a>
+          <button type="button" class="btn btn-outline" id="copy-email" hidden><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#copy"></use></svg> <span>Copy address</span></button>
+          <a
+            href="https://www.linkedin.com/in/thallyscezar/"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline"
+            ><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#linkedin"></use></svg> LinkedIn</a
+          >
+        </div>
+        <p
+          class="copy-status"
+          id="copy-status"
+          role="status"
+          data-success="Address copied!"
+          data-error="Could not copy. Please select the address above."
+        ></p>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-text">
+        <p>Copyright &copy; 2026 Thallys Cézar | All Rights Reserved.</p>
+      </div>
+
+      <div class="footer-iconTop">
+        <a href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#top"></use></svg></a>
+      </div>
+    </footer>
+
+    <script src="../js/typed.umd.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

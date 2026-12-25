@@ -42,6 +42,14 @@ window.addEventListener('scroll', () => {
     toggleMenu(false);
 }, { passive: true });
 
+/* Keep the current section when switching language */
+document.querySelectorAll('.language a').forEach((link) => {
+    link.addEventListener('click', () => {
+        const current = document.querySelector('.navbar a.active');
+        link.hash = current && current.hash !== '#home' ? current.hash : '';
+    });
+});
+
 /* Reveal elements on scroll */
 if (!reduceMotion && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -64,10 +72,11 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 /* Typing effect: without it, the text already in the HTML stays */
 if (!reduceMotion && window.Typed) {
     const typedText = document.querySelector('.multiple-text');
+    const strings = JSON.parse(typedText.dataset.strings);
     typedText.textContent = '';
 
     new Typed(typedText, {
-        strings: ['Backend Developer with Spring Boot', 'Frontend Developer with React', 'Pixel art enthusiast'],
+        strings,
         typeSpeed: 100,
         backSpeed: 100,
         backDelay: 1000,
@@ -84,9 +93,9 @@ if (navigator.clipboard) {
     copyButton.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(document.querySelector('#contact-email').textContent);
-            copyStatus.textContent = 'Address copied!';
+            copyStatus.textContent = copyStatus.dataset.success;
         } catch {
-            copyStatus.textContent = 'Could not copy. Please select the address above.';
+            copyStatus.textContent = copyStatus.dataset.error;
         }
     });
 }

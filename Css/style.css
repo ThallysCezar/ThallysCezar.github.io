@@ -69,6 +69,10 @@ section {
   cursor: default;
 }
 
+.navbar {
+  margin-left: auto;
+}
+
 .navbar a {
   font-size: 1.7rem;
   color: var(--text-color);
@@ -79,6 +83,31 @@ section {
 .navbar a:hover,
 .navbar a.active {
   color: var(--main-color);
+}
+
+.language {
+  display: flex;
+  gap: 0.4rem;
+  order: 1;
+  margin-left: 4rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.language a {
+  padding: 0.6rem 1rem;
+  border: 0.1rem solid transparent;
+  border-radius: 0.6rem;
+  color: var(--text-color);
+}
+
+.language a:hover,
+.language a.active {
+  color: var(--main-color);
+}
+
+.language a.active {
+  border-color: var(--main-color);
 }
 
 #menu-icon {
@@ -598,7 +627,46 @@ span {
   }
 }
 
+@media (max-width: 1200px) {
+  .navbar a {
+    margin-left: 2rem;
+  }
+}
+
 @media (max-width: 991px) {
+  #menu-icon {
+    display: block;
+    order: 2;
+    margin-left: 1.5rem;
+  }
+
+  .language {
+    margin-left: auto;
+  }
+
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-left: 0;
+    padding: 1rem 3%;
+    background: var(--bg-color);
+    border-top: 0.1rem solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0.5rem 0.1rem rgba(0, 0, 0, 0.2);
+    display: none;
+  }
+
+  .navbar.active {
+    display: block;
+  }
+
+  .navbar a {
+    display: block;
+    font-size: 2rem;
+    margin: 3rem 0;
+  }
+
   .header {
     padding: 2rem 3%;
   }
@@ -625,32 +693,6 @@ span {
 }
 
 @media (max-width: 768px) {
-  #menu-icon {
-    display: block;
-  }
-
-  .navbar {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    padding: 1rem 3%;
-    background: var(--bg-color);
-    border-top: 0.1rem solid rgba(0, 0, 0, 0.2);
-    box-shadow: 0 0.5rem 0.1rem rgba(0, 0, 0, 0.2);
-    display: none;
-  }
-
-  .navbar.active {
-    display: block;
-  }
-
-  .navbar a {
-    display: block;
-    font-size: 2rem;
-    margin: 3rem 0;
-  }
-
   .home {
     flex-direction: column;
   }
