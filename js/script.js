@@ -65,84 +65,302 @@ if (navigator.clipboard) {
     });
 }
 
-/* Home drawing: loose messages on the left line up in queues on the right */
-const canvas = document.querySelector('#flow');
-const context = canvas.getContext('2d');
+/* Pixel art scenes, drawn in low resolution and enlarged by CSS */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const LANES = 4;
-const COLORS = ['#ffffff', '#ffb0bd', '#8fa0ff'];
-let width, height, messages;
-let frame = 0;
+const sprites = new Image();
+const HERO = { w: 16, h: 24 };
+const LETTER = { x: 48, w: 11, h: 7 };
+const FIRE = { x: 70, w: 16, h: 12 };
+const SKY = ['#0b1030', '#101a42', '#172657', '#1f356b', '#2a4a7a', '#3a6488'];
 
-function setup() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+/* Same "random" numbers on every visit, so the scenery never changes */
+function randomizer(seed) {
+    return () => {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+    };
+}
 
-    const perLane = Math.ceil(width / 46) + 1;
-    messages = [];
+function paint(ctx, color, x, y, w = 1, h = 1) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), w, h);
+}
 
-    for (let lane = 0; lane < LANES; lane++) {
-        for (let i = 0; i < perLane; i++) {
-            messages.push({
-                slot: i * 46,
-                lane,
-                y: Math.random() * height,
-                angle: (Math.random() - 0.5) * 5,
-                drift: (Math.random() - 0.5) * 70,
-                color: COLORS[(i * 2 + lane) % COLORS.length]
-            });
+function drawDisc(ctx, color, cx, cy, r) {
+    for (let y = -r; y <= r; y++) {
+        const half = Math.floor(Math.sqrt(r * r - y * y));
+        paint(ctx, color, cx - half, cy + y, half * 2 + 1, 1);
+    }
+}
+
+/* Color bands with a checkered transition between them */
+function drawSky(ctx, w, horizon) {
+    const band = Math.ceil(horizon / SKY.length);
+
+    SKY.forEach((color, i) => {
+        paint(ctx, color, 0, i * band, w, band + 1);
+
+        for (let x = 0; i > 0 && x < w; x += 2) {
+            paint(ctx, color, x, i * band - 1);
+            paint(ctx, color, x + 1, i * band - 2);
+            paint(ctx, color, x, i * band - 3);
+        }
+    });
+}
+
+function drawMoon(ctx, cx, cy, r) {
+    drawDisc(ctx, '#d9cf9f', cx, cy, r);
+    drawDisc(ctx, '#fff4cf', cx - 1, cy - 1, r - 1);
+    [[-4, -3, 3], [2, 2, 2], [-3, 4, 2], [3, -5, 2]].forEach(([x, y, size]) => {
+        paint(ctx, '#d9cf9f', cx + x, cy + y, size, size);
+    });
+}
+
+function drawHills(ctx, w, bottom, color, base, size, step) {
+    for (let x = 0; x < w; x++) {
+        const hill = Math.sin(x / step) * size + Math.sin(x / (step * 0.43) + 2) * size * 0.4;
+        const top = Math.round(base + hill);
+        paint(ctx, color, x, top, 1, bottom - top);
+    }
+}
+
+function drawCastle(ctx, x, y) {
+    const wall = '#2b4270';
+    const dark = '#1c2d52';
+    const tower = (tx, ty, tw, th) => {
+        paint(ctx, wall, tx, ty, tw, th);
+        paint(ctx, dark, tx + tw - 3, ty, 3, th);
+
+        for (let i = 0; i < tw; i += 4) {
+            paint(ctx, wall, tx + i, ty - 3, 2, 3);
+        }
+    };
+
+    tower(x, y + 14, 60, 40);
+    tower(x - 6, y + 4, 14, 50);
+    tower(x + 52, y + 4, 14, 50);
+    tower(x + 20, y - 10, 20, 64);
+    paint(ctx, dark, x + 29, y - 26, 1, 14);
+    paint(ctx, '#e5555b', x + 30, y - 26, 9, 3);
+    paint(ctx, '#e5555b', x + 30, y - 23, 6, 2);
+    [[25, -2], [32, -2], [25, 10], [32, 10], [0, 12], [57, 12], [13, 22], [45, 22]].forEach(([wx, wy]) => {
+        paint(ctx, '#f4c95d', x + wx, y + wy, 2, 4);
+    });
+}
+
+function drawPine(ctx, x, ground, size, color) {
+    for (let i = 0; i < size; i++) {
+        const half = Math.floor((i % 7) * 0.8 + i * 0.22);
+        paint(ctx, color, x - half, ground - size + i, half * 2 + 1, 1);
+    }
+}
+
+function drawTree(ctx, x, ground) {
+    paint(ctx, '#4a2e1c', x - 3, ground - 18, 7, 18);
+    paint(ctx, '#6b4428', x - 3, ground - 18, 3, 18);
+    paint(ctx, '#4a2e1c', x - 5, ground - 2, 11, 2);
+    drawDisc(ctx, '#1b4a36', x - 9, ground - 24, 10);
+    drawDisc(ctx, '#1b4a36', x + 9, ground - 24, 10);
+    drawDisc(ctx, '#246045', x, ground - 32, 13);
+    drawDisc(ctx, '#246045', x - 10, ground - 27, 7);
+    drawDisc(ctx, '#338257', x - 3, ground - 36, 7);
+    drawDisc(ctx, '#338257', x - 11, ground - 29, 4);
+}
+
+function drawBush(ctx, x, ground) {
+    paint(ctx, '#1b4a36', x, ground - 6, 14, 6);
+    paint(ctx, '#1b4a36', x + 2, ground - 8, 10, 2);
+    paint(ctx, '#338257', x + 2, ground - 7, 5, 2);
+    paint(ctx, '#338257', x + 8, ground - 5, 3, 1);
+}
+
+function drawGround(ctx, w, h, top, random) {
+    paint(ctx, '#1f5a3c', 0, top, w, h - top);
+    paint(ctx, '#49a05c', 0, top, w, 2);
+
+    for (let x = 0; x < w; x += 2) {
+        if (random() > 0.55) {
+            paint(ctx, '#49a05c', x, top - 1 - Math.round(random()), 1, 2);
+        }
+
+        if (random() > 0.5) {
+            paint(ctx, '#2f7a4a', x, top + 2, 2, 1 + Math.round(random() * 2));
+        }
+    }
+
+    /* dirt path */
+    paint(ctx, '#7a5636', 0, top + 9, w, 9);
+    paint(ctx, '#94704a', 0, top + 9, w, 2);
+
+    for (let i = 0; i < w / 5; i++) {
+        paint(ctx, random() > 0.5 ? '#5f4128' : '#a98258', random() * w, top + 12 + random() * 5, 2, 1);
+        paint(ctx, random() > 0.8 ? '#f4c95d' : '#2f7a4a', random() * w, top + 20 + random() * 5, 1, 1);
+    }
+
+    /* fade into the page background */
+    for (let y = top + 22; y < h; y++) {
+        const amount = (y - top - 22) / (h - top - 24);
+
+        for (let x = 0; x < w; x++) {
+            if (((x * 3 + y * 5) % 8) / 8 < amount) {
+                paint(ctx, '#0f1c1a', x, y);
+            }
         }
     }
 }
 
-function draw(time) {
-    const lanesTop = height - LANES * 24 - 8;
-    const loop = (Math.ceil(width / 46) + 1) * 46;
+function createScene(canvas) {
+    const ctx = canvas.getContext('2d');
+    const scenery = document.createElement('canvas');
+    const camp = canvas.dataset.scene === 'camp';
+    let w, h, ground, narrow, stars, flies, letters, cssWidth, cssHeight;
+    let timer = 0;
 
-    context.clearRect(0, 0, width, height);
+    function setup() {
+        cssWidth = canvas.clientWidth;
+        cssHeight = canvas.clientHeight;
 
-    messages.forEach((message) => {
-        const base = ((message.slot + time * 0.022) % loop) - 46;
-        const t = Math.min(Math.max((base / width - 0.22) / 0.36, 0), 1);
-        const order = t * t * (3 - 2 * t);
-        const chaos = 1 - order;
-        const y = message.y + Math.sin(time * 0.0008 + message.slot) * 10;
+        const pixel = cssWidth < 700 ? 3 : 4;
+        const random = randomizer(camp ? 77 : 2026);
+        w = canvas.width = scenery.width = Math.ceil(cssWidth / pixel);
+        h = canvas.height = scenery.height = Math.ceil(cssHeight / pixel);
+        ground = h - 36;
+        narrow = w < 200;
 
-        context.save();
-        context.translate(
-            base + message.drift * chaos + 17,
-            y * chaos + (lanesTop + message.lane * 24 + 8) * order
-        );
-        context.rotate((message.angle + time * 0.0002) * chaos);
-        context.fillStyle = message.color;
-        context.fillRect(-17, -7, 34, 14);
-        context.restore();
-    });
-}
+        const art = scenery.getContext('2d');
+        drawSky(art, w, ground);
+        drawMoon(art, Math.round(w * 0.88), narrow ? 14 : 26, narrow ? 8 : 12);
+        drawHills(art, w, h, '#22406a', ground - 44, 7, 38);
 
-function animate(time) {
-    draw(time);
-    frame = requestAnimationFrame(animate);
-}
+        if (!camp) {
+            drawCastle(art, Math.round(w * (narrow ? 0.42 : 0.68)), ground - (narrow ? 40 : 76));
+        }
 
-function play(visible) {
-    cancelAnimationFrame(frame);
+        drawHills(art, w, h, '#1b3a4e', ground - 24, 5, 27);
 
-    if (visible && !reduceMotion.matches) {
-        frame = requestAnimationFrame(animate);
+        for (let x = 4; x < w; x += 9 + random() * 9) {
+            drawPine(art, Math.round(x), ground, Math.round(16 + random() * 14), '#14323a');
+        }
+
+        drawGround(art, w, h, ground, random);
+        drawTree(art, Math.round(w * 0.94), ground);
+        drawBush(art, Math.round(w * (camp ? 0.05 : 0.36)), ground);
+
+        if (!camp) {
+            drawBush(art, Math.round(w * 0.82), ground);
+        }
+
+        /* no stars behind the text or in front of the castle */
+        const origin = canvas.getBoundingClientRect();
+        const texts = [...canvas.parentElement.querySelectorAll('h1, h2, p')].map((element) => {
+            const box = element.getBoundingClientRect();
+            return {
+                left: (box.left - origin.left) / pixel,
+                right: (box.right - origin.left) / pixel,
+                top: (box.top - origin.top) / pixel,
+                bottom: (box.bottom - origin.top) / pixel
+            };
+        });
+
+        if (!camp) {
+            const left = Math.round(w * (narrow ? 0.42 : 0.68));
+            texts.push({ left: left - 6, right: left + 66, top: ground - (narrow ? 66 : 102), bottom: ground });
+        }
+
+        stars = Array.from({ length: Math.round((w * h) / 420) }, () => ({
+            x: Math.floor(random() * w * 0.8),
+            y: Math.floor(random() * (ground - 80)),
+            phase: random() * 6
+        })).filter((star) => !texts.some((box) => (
+            star.x > box.left - 2 && star.x < box.right + 2 && star.y > box.top - 2 && star.y < box.bottom + 2
+        )));
+        flies = Array.from({ length: Math.round(w / 22) }, () => ({
+            x: random() * w,
+            y: ground - 4 - random() * 34,
+            phase: random() * 6
+        }));
+        letters = camp ? [] : Array.from({ length: Math.ceil((w + 20) / 17) }, (_, i) => ({
+            slot: i * 17,
+            y: ground - 8 - random() * 18,
+            drift: (random() - 0.5) * 16,
+            gold: i % 3 === 0 ? 1 : 0
+        }));
     }
+
+    function drawHero(x, step) {
+        ctx.drawImage(sprites, step * HERO.w, 0, HERO.w, HERO.h, Math.round(x), ground + 15 - HERO.h, HERO.w, HERO.h);
+    }
+
+    function draw(time) {
+        const t = time / 1000;
+        ctx.drawImage(scenery, 0, 0);
+
+        stars.forEach((star) => {
+            paint(ctx, Math.sin(t * 1.3 + star.phase) > 0.4 ? '#dfe8f2' : '#5c719c', star.x, star.y);
+        });
+
+        /* loose letters on the left line up on the right */
+        letters.forEach((letter) => {
+            const x = ((letter.slot + t * 5) % (letters.length * 17)) - 14;
+            const progress = Math.min(Math.max((x / w - 0.25) / 0.3, 0), 1);
+            const order = progress * progress * (3 - 2 * progress);
+            const chaos = 1 - order;
+            const y = (letter.y + Math.sin(t * 1.6 + letter.slot) * 4) * chaos + (ground - 5) * order;
+
+            ctx.drawImage(
+                sprites, LETTER.x + letter.gold * LETTER.w, 0, LETTER.w, LETTER.h,
+                Math.round(x + letter.drift * chaos), Math.round(y), LETTER.w, LETTER.h
+            );
+        });
+
+        if (camp) {
+            const x = Math.round(w * (narrow ? 0.4 : 0.6));
+            const flame = Math.floor(t * 5) % 2;
+
+            ctx.drawImage(sprites, FIRE.x + flame * FIRE.w, 0, FIRE.w, FIRE.h, x, ground + 3, FIRE.w, FIRE.h);
+            paint(ctx, '#ff9d3d', x + 5 + Math.sin(t * 3) * 3, ground - ((t * 9) % 16));
+            paint(ctx, '#f4c95d', x + 9 + Math.sin(t * 2 + 2) * 3, ground - ((t * 7 + 8) % 18));
+            drawHero(x + 22, 0);
+        } else {
+            /* walks, stops for a while and comes back */
+            const from = w * (narrow ? 0.2 : 0.56);
+            const range = w * (narrow ? 0.5 : 0.24);
+            const cycle = (t / 9) % 2;
+            const walk = Math.min((cycle % 1) / 0.7, 1);
+            const x = from + range * (cycle < 1 ? walk : 1 - walk);
+
+            drawHero(x, walk < 1 && time ? 1 + (Math.floor(t * 5) % 2) : 0);
+        }
+
+        flies.forEach((fly) => {
+            if (Math.sin(t * 1.7 + fly.phase) > -0.2) {
+                paint(ctx, '#e6f58a', fly.x + Math.sin(t * 0.6 + fly.phase) * 7, fly.y + Math.cos(t * 0.8 + fly.phase) * 4);
+            }
+        });
+    }
+
+    setup();
+    draw(0);
+
+    /* 15 frames per second is enough for pixel art, and only while visible */
+    new IntersectionObserver(([entry]) => {
+        clearInterval(timer);
+
+        if (entry.isIntersecting && !reduceMotion.matches) {
+            timer = setInterval(() => document.hidden || draw(performance.now()), 66);
+        }
+    }).observe(canvas);
+
+    new ResizeObserver(() => {
+        if (canvas.clientWidth !== cssWidth || canvas.clientHeight !== cssHeight) {
+            setup();
+            draw(reduceMotion.matches ? 0 : performance.now());
+        }
+    }).observe(canvas);
 }
 
-setup();
-draw(0);
-new IntersectionObserver(([entry]) => play(entry.isIntersecting)).observe(canvas);
-window.addEventListener('resize', () => {
-    if (canvas.clientWidth !== width) {
-        setup();
-        draw(0);
-    }
+sprites.addEventListener('load', async () => {
+    await document.fonts.ready;
+    document.querySelectorAll('.scene').forEach(createScene);
 });
+sprites.src = document.querySelector('link[rel="icon"]').href.replace('icone.png', 'sprites.png');

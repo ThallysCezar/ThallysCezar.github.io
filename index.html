@@ -10,7 +10,7 @@
     <link rel="alternate" hreflang="en" href="https://thallyscezar.github.io/en/" />
     <link rel="alternate" hreflang="x-default" href="https://thallyscezar.github.io/" />
     <link rel="icon" href="img/icone.png" />
-    <meta name="theme-color" content="#1c34d8" />
+    <meta name="theme-color" content="#0b1030" />
 
     <!-- prévia de link (LinkedIn, WhatsApp...) -->
     <meta property="og:type" content="website" />
@@ -24,7 +24,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="Css/style.css" />
   </head>
   <body>
@@ -63,8 +63,7 @@
             <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg> LinkedIn</a>
           </p>
         </div>
-        <img class="home-img" src="img/home.webp" alt="Thallys Cézar" width="900" height="1164" fetchpriority="high" />
-        <canvas id="flow" aria-hidden="true"></canvas>
+        <canvas class="scene" data-scene="journey" aria-hidden="true"></canvas>
       </section>
 
       <section class="projects" id="projects">
@@ -192,21 +191,21 @@
       <section class="stack" id="stack">
         <h2>Tecnologias</h2>
         <dl>
-          <div><dt>Backend</dt><dd>Java, Spring Boot, Quarkus, C#, .NET, REST APIs</dd></div>
-          <div><dt>Mensageria e dados</dt><dd>RabbitMQ, Azure Service Bus, Redis, PostgreSQL, SQL Server, Liquibase</dd></div>
-          <div><dt>Nuvem e entrega</dt><dd>AWS, Azure, OCI, Docker, CI/CD, Git</dd></div>
-          <div><dt>Integrações</dt><dd>Salesforce, SAP, Mulesoft</dd></div>
-          <div><dt>Front-end</dt><dd>Angular, TypeScript, React</dd></div>
-          <div><dt>Testes</dt><dd>JUnit 5, Mockito</dd></div>
+          <div><dt><img src="img/pixel-sword.png" alt="" width="64" height="64" loading="lazy" />Backend</dt><dd>Java, Spring Boot, Quarkus, C#, .NET, REST APIs</dd></div>
+          <div><dt><img src="img/pixel-letter.png" alt="" width="64" height="64" loading="lazy" />Mensageria e dados</dt><dd>RabbitMQ, Azure Service Bus, Redis, PostgreSQL, SQL Server, Liquibase</dd></div>
+          <div><dt><img src="img/pixel-cloud.png" alt="" width="64" height="64" loading="lazy" />Nuvem e entrega</dt><dd>AWS, Azure, OCI, Docker, CI/CD, Git</dd></div>
+          <div><dt><img src="img/pixel-key.png" alt="" width="64" height="64" loading="lazy" />Integrações</dt><dd>Salesforce, SAP, Mulesoft</dd></div>
+          <div><dt><img src="img/pixel-potion.png" alt="" width="64" height="64" loading="lazy" />Front-end</dt><dd>Angular, TypeScript, React</dd></div>
+          <div><dt><img src="img/pixel-shield.png" alt="" width="64" height="64" loading="lazy" />Testes</dt><dd>JUnit 5, Mockito</dd></div>
         </dl>
       </section>
 
       <section class="about" id="about">
-        <img src="img/about.webp" alt="Thallys Cézar sorrindo" width="900" height="1453" loading="lazy" />
+        <img class="photo" src="img/about.webp" alt="Thallys Cézar sorrindo" width="900" height="1453" loading="lazy" />
         <div>
           <h2>Sobre mim</h2>
           <p>Comecei querendo estudar hardware. Fiz o técnico em Eletrônica no IFPE, programei Arduino e ESP em C++ e, no caminho, me apaixonei por programação.</p>
-          <p>Hoje gosto da parte lógica do backend: serviços, filas e integrações que precisam funcionar em produção. Fora do trabalho, gosto de anime, mangá e pixel art.</p>
+          <p>Hoje gosto da parte lógica do backend: serviços, filas e integrações que precisam funcionar em produção. Fora do trabalho, gosto de anime, mangá, Zelda e pixel art, e é daí que vem o visual deste site.</p>
           <h3>Formação</h3>
           <ul class="edu">
             <li><span class="when">2022 – 2024</span><b>Análise e Desenvolvimento de Sistemas</b>Faculdade Maurício de Nassau, curso superior de tecnologia concluído</li>
@@ -230,6 +229,7 @@
           <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank" rel="noopener" class="btn btn-line"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg> LinkedIn</a>
         </div>
         <p id="copy-status" role="status" data-success="Endereço copiado!" data-error="Não foi possível copiar. Selecione o endereço acima."></p>
+        <canvas class="scene" data-scene="camp" aria-hidden="true"></canvas>
       </section>
     </main>
 

@@ -6,7 +6,7 @@ O site está publicado em [thallyscezar.github.io](https://thallyscezar.github.i
 ## Tecnologias
 
 - HTML e CSS
-- JavaScript, usado para o menu, o desenho animado da página inicial e o botão de copiar o e-mail
+- JavaScript, usado para o menu, as cenas em pixel art e o botão de copiar o e-mail
 
 ## Organização
 
