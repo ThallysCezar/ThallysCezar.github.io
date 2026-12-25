@@ -63,7 +63,7 @@
             <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#linkedin"></use></svg> LinkedIn</a>
           </p>
         </div>
-        <canvas class="scene" data-scene="journey" aria-hidden="true"></canvas>
+        <canvas class="scene" data-scene="room" aria-hidden="true"></canvas>
       </section>
 
       <section class="projects" id="projects">
@@ -257,7 +257,7 @@
           <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank" rel="noopener" class="btn btn-line"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#linkedin"></use></svg> LinkedIn</a>
         </div>
         <p id="copy-status" role="status" data-success="Address copied!" data-error="Could not copy. Please select the address above."></p>
-        <canvas class="scene" data-scene="camp" aria-hidden="true"></canvas>
+        <canvas class="scene" data-scene="battle" aria-hidden="true"></canvas>
       </section>
     </main>
 
@@ -266,11 +266,22 @@
       <a href="#home" class="btn btn-line"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#up"></use></svg> Back to top</a>
     </footer>
 
+    <div class="trail" aria-hidden="true">
+      <img class="place" src="../img/pixel-house.png" alt="" width="48" height="48" />
+      <div data-item="projects"><img src="../img/pixel-map.png" alt="" width="32" height="32" /><span>+ Map</span></div>
+      <div data-item="experience"><img src="../img/pixel-shield.png" alt="" width="32" height="32" /><span>+ Shield</span></div>
+      <div data-item="stack"><img src="../img/pixel-sword.png" alt="" width="32" height="32" /><span>+ Sword</span></div>
+      <div data-item="about"><img src="../img/pixel-cape.png" alt="" width="32" height="32" /><span>+ Cape</span></div>
+      <img class="place boss" src="../img/pixel-bug.png" alt="" width="48" height="48" />
+      <div class="walker" data-found="0"><i></i></div>
+    </div>
+
     <dialog class="viewer" aria-label="Orquestra">
       <img src="../img/orquestra.webp" alt="Orquestra screen with agents on a canvas and a permission request waiting for approval" width="1200" height="570" loading="lazy" decoding="async" />
       <form method="dialog"><button class="btn"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#close"></use></svg> Close</button></form>
     </dialog>
 
     <script src="../js/script.js"></script>
+    <script src="../js/scenes.js"></script>
   </body>
 </html>

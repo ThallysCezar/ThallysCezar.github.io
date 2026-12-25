@@ -24,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding: 64px 0 100px;
 }
 
 body {
@@ -303,7 +303,7 @@ section {
   min-height: min(calc(100vh - 64px), 860px);
   padding-top: clamp(36px, 7vh, 84px);
   padding-bottom: 260px;
-  background: var(--night);
+  background: #141a3c;
   overflow: hidden;
 }
 
@@ -319,7 +319,7 @@ section {
 }
 
 .home p {
-  max-width: 31em;
+  max-width: min(31em, 50vw);
   margin: 24px 0;
   font-size: 19px;
 }
@@ -913,6 +913,147 @@ section {
   }
 }
 
+/* Trail: he walks along the bottom of the screen while the page scrolls */
+.trail {
+  --size: 2;
+  position: fixed;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(46px * var(--size));
+  background:
+    url("../img/pixel-grass-light.png") 0 calc(100% - 14px) / 128px 24px repeat-x,
+    linear-gradient(transparent calc(100% - 14px), #7a5636 0),
+    var(--night);
+  overflow: hidden;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease-out, visibility 0.3s;
+}
+
+.trail.visible {
+  transform: none;
+  visibility: visible;
+}
+
+.trail > * {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+}
+
+.place {
+  margin-left: 4px;
+}
+
+.boss {
+  left: auto;
+  right: 4px;
+}
+
+.walker {
+  width: calc(36px * var(--size));
+  height: calc(44px * var(--size));
+  bottom: 6px;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* the sheet has one column per step and one row per item found; it moves
+   with transforms, so the browser does not repaint while he walks */
+.walker i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(180px * var(--size));
+  height: calc(220px * var(--size));
+  background: url("../img/pixel-hero.png") 0 0 / 100% 100%;
+}
+
+.walker[data-found="1"] i {
+  top: -100%;
+}
+
+.walker[data-found="2"] i {
+  top: -200%;
+}
+
+.walker[data-found="3"] i {
+  top: -300%;
+}
+
+.walker[data-found="4"] i {
+  top: -400%;
+}
+
+.walker.walking i {
+  animation: walk 0.5s steps(4) infinite;
+}
+
+.walker.back {
+  scale: -1 1;
+}
+
+@keyframes walk {
+  from {
+    transform: translateX(-20%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.trail [data-item] img {
+  width: 32px;
+  height: 32px;
+}
+
+.trail span {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  bottom: 44px;
+  color: var(--gold);
+  font-family: var(--pixel);
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -100% 0;
+}
+
+.trail .taken img {
+  opacity: 0;
+}
+
+.trail .taken span {
+  animation: found 1.6s ease-out;
+}
+
+@keyframes found {
+  from {
+    opacity: 1;
+    transform: translateY(16px);
+  }
+
+  40%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* there is no room for it on very short screens */
+@media (max-height: 520px) {
+  .trail {
+    display: none;
+  }
+}
+
 /* 404 page */
 .not-found {
   display: grid;
@@ -989,9 +1130,17 @@ section {
 }
 
 @media (max-width: 640px) {
+  .trail {
+    --size: 1.5;
+  }
+
   .home {
     padding-top: 32px;
-    padding-bottom: 250px;
+    padding-bottom: 345px;
+  }
+
+  .home p {
+    max-width: none;
   }
 
   .home h1 {
