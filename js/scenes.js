@@ -158,7 +158,9 @@ function createRoom(w, h, narrow) {
     const seat = { x: Math.min(Math.round(w * (narrow ? 0.54 : 0.74)), w - CAST.w - 2), y: floor - 24 };
     const view = narrow
         ? { x: Math.round(w * 0.5), y: floor - 62, w: Math.round(w * 0.44), h: 42 }
-        : { x: Math.round(w * 0.62), y: Math.max(floor - 142, 14), w: Math.round(w * 0.29), h: 84 };
+        : { x: Math.round(w * 0.65), y: Math.max(floor - 166, 14), w: Math.round(w * 0.25), h: 92 };
+    /* the desk stands under the text, lined up with it */
+    const desk = narrow ? null : { x: Math.round(Math.max(w * 0.05, 8)), y: floor - 7, w: 72 };
 
     function drawView(ctx) {
         const outside = document.createElement('canvas');
@@ -204,6 +206,56 @@ function createRoom(w, h, narrow) {
         paint(ctx, '#f4c95d', view.x - 11, view.y - 9, view.w + 22, 3);
     }
 
+    /* A shield with a winged bird, a tribute to the adventure games he likes */
+    function drawShield(ctx, x, y) {
+        [[0, 17], [1, 17], [2, 17], [3, 17], [4, 17], [5, 17], [6, 17], [7, 17], [8, 17], [9, 17], [10, 17], [11, 17],
+            [12, 15], [13, 15], [14, 13], [15, 13], [16, 11], [17, 9], [18, 7], [19, 5], [20, 3]].forEach(([row, size]) => {
+            const left = x + (17 - size) / 2;
+            paint(ctx, '#0b0f14', left - 1, y + row, size + 2, 1);
+            paint(ctx, '#dfe8f2', left, y + row, size, 1);
+
+            if (row > 1 && size > 5) {
+                paint(ctx, '#2f6fae', left + 2, y + row, size - 4, 1);
+            }
+        });
+        paint(ctx, '#0b0f14', x, y - 1, 17, 1);
+        paint(ctx, '#f4c95d', x + 8, y + 3, 1, 1);
+        paint(ctx, '#f4c95d', x + 7, y + 4, 3, 1);
+        paint(ctx, '#f4c95d', x + 6, y + 5, 5, 1);
+        paint(ctx, '#e5555b', x + 3, y + 7, 2, 2);
+        paint(ctx, '#e5555b', x + 12, y + 7, 2, 2);
+        paint(ctx, '#e5555b', x + 4, y + 9, 9, 2);
+        paint(ctx, '#e5555b', x + 7, y + 8, 3, 7);
+        paint(ctx, '#e5555b', x + 6, y + 14, 5, 1);
+    }
+
+    function drawSword(ctx, x, y) {
+        paint(ctx, '#0b0f14', x - 2, y - 1, 5, 25);
+        paint(ctx, '#dfe8f2', x - 1, y, 2, 23);
+        paint(ctx, '#93a9c4', x + 1, y + 1, 1, 22);
+        paint(ctx, '#6b4a9e', x - 5, y + 23, 11, 3);
+        paint(ctx, '#f4c95d', x - 1, y + 23, 3, 3);
+        paint(ctx, '#4a3276', x - 1, y + 26, 3, 6);
+        paint(ctx, '#f4c95d', x - 1, y + 32, 3, 2);
+    }
+
+    /* Magic cube, still unsolved */
+    function drawCube(ctx, x, y) {
+        const colors = ['#e5555b', '#f4c95d', '#3a86c8', '#fff8e7', '#3f9a5b', '#ff9d3d'];
+        paint(ctx, '#0b0f14', x, y + 4, 13, 13);
+        paint(ctx, '#0b0f14', x + 2, y, 15, 4);
+        paint(ctx, '#0b0f14', x + 13, y + 2, 4, 12);
+
+        for (let row = 0; row < 3; row++) {
+            for (let column = 0; column < 3; column++) {
+                paint(ctx, colors[(row * 5 + column * 2 + 1) % 6], x + 1 + column * 4, y + 5 + row * 4, 3, 3);
+            }
+
+            paint(ctx, colors[(row * 4 + 3) % 6], x + 3 + row * 4, y + 1, 3, 2);
+            paint(ctx, colors[(row * 5 + 2) % 6], x + 14, y + 4 + row * 4 - 1, 2, 3);
+        }
+    }
+
     function drawShelf(ctx, x, y, length) {
         paint(ctx, '#0b0f14', x - 1, y - 1, length + 2, 6);
         paint(ctx, '#8a5a35', x, y, length, 3);
@@ -212,7 +264,7 @@ function createRoom(w, h, narrow) {
         const colors = ['#a8323f', '#2f6fae', '#3f9a5b', '#f4c95d', '#6b4a9e', '#ee9fac'];
         const random = randomizer(5);
 
-        for (let i = 2, n = 0; i < length * 0.55; n++) {
+        for (let i = 2, n = 0; i < length * 0.42; n++) {
             const width = 3 + Math.round(random() * 2);
             const tall = 9 + Math.round(random() * 5);
             paint(ctx, colors[n % colors.length], x + i, y - tall, width, tall);
@@ -220,16 +272,132 @@ function createRoom(w, h, narrow) {
             i += width + 1;
         }
 
-        /* trophy and plant */
-        const cup = x + Math.round(length * 0.66);
-        paint(ctx, '#f4c95d', cup, y - 11, 8, 5);
-        paint(ctx, '#c98f2b', cup + 2, y - 6, 4, 2);
-        paint(ctx, '#c98f2b', cup + 3, y - 4, 2, 2);
-        paint(ctx, '#c98f2b', cup + 1, y - 2, 6, 2);
-        paint(ctx, '#a8713f', x + length - 9, y - 5, 7, 5);
-        paint(ctx, '#3f9a5b', x + length - 8, y - 10, 5, 5);
-        paint(ctx, '#7bd389', x + length - 11, y - 12, 4, 4);
-        paint(ctx, '#7bd389', x + length - 5, y - 13, 4, 5);
+        /* red potion and plant */
+        const potion = x + Math.round(length * 0.72);
+        paint(ctx, '#a8713f', potion + 2, y - 11, 3, 2);
+        paint(ctx, '#dfe8f2', potion + 2, y - 9, 3, 2);
+        paint(ctx, '#dfe8f2', potion, y - 7, 7, 7);
+        paint(ctx, '#e5555b', potion + 1, y - 5, 5, 4);
+        paint(ctx, '#fff8e7', potion + 1, y - 6, 1, 2);
+        paint(ctx, '#a8713f', x + length - 8, y - 5, 7, 5);
+        paint(ctx, '#3f9a5b', x + length - 7, y - 10, 5, 5);
+        paint(ctx, '#7bd389', x + length - 10, y - 12, 4, 4);
+        paint(ctx, '#7bd389', x + length - 4, y - 13, 4, 5);
+    }
+
+    /* Map of an imaginary world */
+    function drawMap(ctx, x, y) {
+        paint(ctx, '#0b0f14', x - 1, y - 1, 46, 34);
+        paint(ctx, '#5d3a22', x, y, 44, 32);
+        paint(ctx, '#d8c08a', x + 2, y + 2, 40, 28);
+        paint(ctx, '#3a86c8', x + 2, y + 21, 14, 9);
+        paint(ctx, '#3a86c8', x + 2, y + 17, 7, 4);
+        paint(ctx, '#5aa05a', x + 5, y + 5, 12, 6);
+        paint(ctx, '#5aa05a', x + 9, y + 11, 6, 3);
+        paint(ctx, '#8a7355', x + 28, y + 5, 3, 3);
+        paint(ctx, '#8a7355', x + 25, y + 8, 9, 3);
+        paint(ctx, '#fff8e7', x + 28, y + 5, 3, 1);
+        [[12, 17], [16, 18], [20, 17], [23, 19], [26, 22], [30, 23]].forEach(([a, b]) => paint(ctx, '#8a5a35', x + a, y + b, 2, 1));
+        paint(ctx, '#a8323f', x + 34, y + 21, 1, 5);
+        paint(ctx, '#a8323f', x + 32, y + 23, 5, 1);
+    }
+
+    function drawChest(ctx, x, y) {
+        paint(ctx, '#0b0f14', x, y, 26, 19);
+        paint(ctx, '#8a5a35', x + 1, y + 1, 24, 6);
+        paint(ctx, '#a8713f', x + 1, y + 1, 24, 2);
+        paint(ctx, '#6b4428', x + 1, y + 8, 24, 10);
+        paint(ctx, '#f4c95d', x + 1, y + 7, 24, 1);
+        [3, 21].forEach((i) => paint(ctx, '#c98f2b', x + i, y + 1, 2, 17));
+        paint(ctx, '#f4c95d', x + 11, y + 6, 4, 5);
+        paint(ctx, '#0b0f14', x + 12, y + 8, 2, 2);
+    }
+
+    function drawPot(ctx, x, y) {
+        paint(ctx, '#0b0f14', x, y + 3, 14, 11);
+        paint(ctx, '#0b0f14', x + 2, y, 10, 15);
+        paint(ctx, '#b0673f', x + 1, y + 4, 12, 9);
+        paint(ctx, '#d08a5c', x + 3, y + 1, 8, 2);
+        paint(ctx, '#d08a5c', x + 2, y + 5, 3, 5);
+        paint(ctx, '#7c4327', x + 3, y + 3, 8, 1);
+        paint(ctx, '#f4c95d', x + 5, y + 8, 4, 1);
+    }
+
+    /* Work desk: computer, keyboard and a cup of coffee */
+    function drawDesk(ctx) {
+        const { x, y } = desk;
+        paint(ctx, '#0b0f14', x - 1, y - 1, desk.w + 2, 7);
+        paint(ctx, '#a8713f', x, y, desk.w, 3);
+        paint(ctx, '#6b4428', x, y + 3, desk.w, 2);
+        [x + 2, x + desk.w - 7].forEach((leg) => {
+            paint(ctx, '#0b0f14', leg - 1, y + 6, 7, 21);
+            paint(ctx, '#6b4428', leg, y + 6, 5, 20);
+        });
+
+        /* tower */
+        paint(ctx, '#0b0f14', x + 48, y + 9, 13, 18);
+        paint(ctx, '#2b2f3a', x + 49, y + 10, 11, 16);
+        paint(ctx, '#3f4554', x + 51, y + 12, 7, 2);
+        paint(ctx, '#3f4554', x + 51, y + 15, 7, 1);
+
+        /* monitor */
+        paint(ctx, '#0b0f14', x + 11, y - 35, 42, 29);
+        paint(ctx, '#3f4554', x + 12, y - 34, 40, 27);
+        paint(ctx, '#0f1420', x + 14, y - 32, 36, 23);
+        paint(ctx, '#0b0f14', x + 28, y - 6, 8, 4);
+        paint(ctx, '#3f4554', x + 24, y - 3, 16, 2);
+
+        /* keyboard, mouse and cup */
+        paint(ctx, '#0b0f14', x + 18, y - 1, 24, 3);
+        paint(ctx, '#93a9c4', x + 19, y - 1, 22, 2);
+        paint(ctx, '#dfe8f2', x + 45, y - 1, 3, 2);
+        paint(ctx, '#0b0f14', x + 58, y - 8, 10, 8);
+        paint(ctx, '#e5555b', x + 59, y - 7, 6, 6);
+        paint(ctx, '#e5555b', x + 66, y - 5, 1, 3);
+        paint(ctx, '#3a2418', x + 59, y - 7, 6, 1);
+    }
+
+    /* The program on the monitor is typed line by line */
+    const CODE = [
+        [[0, 7, '#c792ea'], [8, 9, '#f4c95d'], [18, 2, '#dfe8f2']], [[3, 5, '#e5555b'], [9, 8, '#7bd389']],
+        [[3, 4, '#c792ea'], [8, 6, '#5aa9e6'], [15, 9, '#ff9d3d']], [[6, 6, '#5aa9e6'], [13, 12, '#7bd389']],
+        [[6, 3, '#c792ea'], [10, 7, '#dfe8f2']], [[9, 9, '#5aa9e6'], [19, 5, '#ff9d3d']],
+        [[3, 1, '#dfe8f2']], [[0, 11, '#5c719c']], [[0, 1, '#dfe8f2']]
+    ];
+
+    function drawCode(ctx, t) {
+        const x = desk.x + 14;
+        const y = desk.y - 32;
+        const typed = t * 14 + 160;
+        const row = Math.floor(typed / 30);
+        const first = Math.max(row - 5, 0);
+
+        paint(ctx, '#0f1420', x, y, 36, 23);
+        paint(ctx, '#1b2336', x, y, 5, 23);
+
+        for (let i = 0; i < 6 && first + i <= row; i++) {
+            const limit = first + i === row ? typed % 30 : 30;
+            const top = y + 3 + i * 3.5;
+
+            paint(ctx, '#5c719c', x + 2, top, 2, 1);
+            CODE[(first + i) % CODE.length].forEach(([from, size, color]) => {
+                if (from < limit) {
+                    paint(ctx, color, x + 7 + from, top, Math.ceil(Math.min(size, limit - from)), 1);
+                }
+            });
+
+            if (first + i === row && Math.floor(t * 3) % 2) {
+                paint(ctx, '#fff8e7', x + 7 + Math.min(limit, 27), top - 1, 1, 3);
+            }
+        }
+
+        paint(ctx, Math.floor(t * 4) % 3 ? '#7bd389' : '#3f9a5b', desk.x + 51, desk.y + 22, 2, 1);
+
+        /* steam from the coffee */
+        for (let i = 0; i < 3; i++) {
+            const rise = (t * 3 + i * 3) % 9;
+            paint(ctx, '#7f86a8', desk.x + 61 + Math.sin(t * 2 + i) * 1.5, desk.y - 9 - rise, 1, 1);
+        }
     }
 
     function drawBack(ctx) {
@@ -246,22 +414,22 @@ function createRoom(w, h, narrow) {
 
         drawView(ctx);
 
-        if (!narrow) {
-            /* his sword and shield wait on the wall */
-            const x = Math.round(w * 0.945);
+        if (narrow) {
+            drawShield(ctx, Math.round(w * 0.14), floor - 70);
+        } else {
+            const side = Math.round((view.x + view.w + 14 + w) / 2);
+            const shelf = desk.x + desk.w + 14;
+            const length = Math.min(Math.round(w * 0.18), tv.x - shelf - 12);
+            const gap = view.x - 12 - Math.max(w * 0.48, 200);
 
-            if (w - x > 14) {
-                paint(ctx, '#2f6fae', x - 5, view.y + 10, 10, 12);
-                paint(ctx, '#f4c95d', x - 1, view.y + 10, 2, 12);
-                paint(ctx, '#f4c95d', x - 5, view.y + 14, 10, 2);
-                paint(ctx, '#2f6fae', x - 3, view.y + 22, 6, 2);
-                paint(ctx, '#dfe8f2', x - 1, view.y + 32, 2, 20);
-                paint(ctx, '#f4c95d', x - 4, view.y + 52, 8, 2);
-                paint(ctx, '#8a5a35', x - 1, view.y + 54, 2, 5);
+            if (w - side > 10) {
+                drawShield(ctx, side - 8, view.y + 6);
+                drawSword(ctx, side, view.y + 40);
             }
 
-            const shelf = Math.max(Math.round(w * 0.33), 116);
-            const length = Math.min(Math.round(w * 0.18), tv.x - shelf - 12);
+            if (gap > 46) {
+                drawMap(ctx, Math.round(view.x - 12 - gap / 2 - 22), view.y + 10);
+            }
 
             if (length > 44) {
                 drawShelf(ctx, shelf, floor - 22, length);
@@ -308,7 +476,18 @@ function createRoom(w, h, narrow) {
         paint(ctx, '#2b2f3a', tv.x + 47, tv.y + 5, 3, 3);
         paint(ctx, '#2b2f3a', tv.x + 47, tv.y + 11, 3, 3);
         paint(ctx, '#93a9c4', tv.x + 18, tv.y - 9, 1, 8);
-        paint(ctx, '#93a9c4', tv.x + 28, tv.y - 9, 1, 8);
+        paint(ctx, '#93a9c4', tv.x + 25, tv.y - 9, 1, 8);
+
+        drawCube(ctx, tv.x + 33, tv.y - 17);
+
+        if (!narrow) {
+            drawDesk(ctx);
+            drawPot(ctx, tv.x - 26, floor + 6);
+
+            if (w - seat.x - CAST.w > 34) {
+                drawChest(ctx, seat.x + CAST.w + 8, floor);
+            }
+        }
 
         /* controller cable */
         for (let x = tv.x + 36; x < seat.x + 10; x++) {
@@ -364,7 +543,7 @@ function createRoom(w, h, narrow) {
         paint(ctx, '#3a2418', hero, y + 11, 4, 2);
         paint(ctx, '#c98a63', hero, y + 13, 4, 1);
         paint(ctx, '#2a1810', hero, y + 14, 4, 1);
-        paint(ctx, '#ee9fac', hero, y + 15, 4, 2);
+        paint(ctx, '#625b6b', hero, y + 15, 4, 2);
         paint(ctx, '#2f3d6b', hero + bob, y + 17, 1, 2);
         paint(ctx, '#2f3d6b', hero + 3 - bob, y + 17, 1, 2);
 
@@ -382,6 +561,11 @@ function createRoom(w, h, narrow) {
         drawBack,
         draw(ctx, t, hits) {
             drawGame(ctx, t);
+
+            if (desk) {
+                drawCode(ctx, t);
+            }
+
             paint(ctx, Math.floor(t * 2) % 2 ? '#7bd389' : '#3f9a5b', tv.x + 32, floor + 12, 1, 1);
 
             /* he jumps on the seat when the scene is clicked */
@@ -548,7 +732,7 @@ function createScene(canvas) {
 
     function setup() {
         const narrow = window.matchMedia('(max-width: 640px)').matches;
-        const pixel = canvas.clientWidth < 900 ? 3 : 4;
+        const pixel = canvas.clientWidth < 1800 ? 3 : 4;
 
         cssWidth = canvas.clientWidth;
         cssHeight = canvas.clientHeight;

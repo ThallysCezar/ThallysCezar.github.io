@@ -897,6 +897,11 @@ section {
   background: #0a1412;
 }
 
+.footer .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 /* Blocks that appear while scrolling (the class is added by script.js) */
 .waiting {
   opacity: 0;
