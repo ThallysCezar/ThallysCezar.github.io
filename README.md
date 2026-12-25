@@ -16,7 +16,13 @@ In this project, I present an overview about myself, my technical skills and the
 The files are structured in a clear and organised way to facilitate navigation and understanding of the project.
 
 ### How to run the project
-To run the project on your local machine, go to [site link](https://thallyscezar.github.io/)
+The site is published at [thallyscezar.github.io](https://thallyscezar.github.io/).
+
+To run it on your machine, clone the repository, start a local server in its folder and open http://localhost:8000:
+
+```
+python3 -m http.server 8000
+```
 
 ### Contribute
 Contributions are welcome! If you'd like to contribute to the project, feel free to open an issue or submit a pull request. I will be happy to review your suggestions and improvements.
