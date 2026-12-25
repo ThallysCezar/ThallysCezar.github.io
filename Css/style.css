@@ -413,7 +413,7 @@ section {
 
 .zoom img {
   width: 100%;
-  transition: transform 0.3s steps(6);
+  transition: transform 0.3s ease-out;
 }
 
 .zoom:hover img {
@@ -900,17 +900,16 @@ section {
 /* Blocks that appear while scrolling (the class is added by script.js) */
 .waiting {
   opacity: 0;
-  transform: translateY(28px);
 }
 
 .arrived {
-  animation: arrive 0.45s steps(7) backwards;
+  animation: arrive 0.4s ease-out backwards;
 }
 
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(16px);
   }
 }
 

@@ -21,26 +21,20 @@ document.addEventListener('keydown', (event) => {
 });
 
 /* Highlight the current section */
-const sections = document.querySelectorAll('main section');
 const navLinks = document.querySelectorAll('.navbar a');
 let currentSection = 'home';
 
-function updateSection() {
-    const line = window.innerHeight * 0.4;
-
-    sections.forEach((section) => {
-        if (section.getBoundingClientRect().top <= line) {
-            currentSection = section.id;
-        }
+/* the current section is the one crossing a line at 40% of the screen */
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+        currentSection = target.id;
+        navLinks.forEach((link) => {
+            link.classList.toggle('active', link.hash === '#' + currentSection);
+        });
     });
+}, { rootMargin: '-40% 0px -60% 0px' });
 
-    navLinks.forEach((link) => {
-        link.classList.toggle('active', link.hash === '#' + currentSection);
-    });
-}
-
-window.addEventListener('scroll', updateSection, { passive: true });
-updateSection();
+document.querySelectorAll('main section').forEach((section) => sectionObserver.observe(section));
 
 /* Keep the current section when switching language */
 document.querySelectorAll('.language a').forEach((link) => {
@@ -267,10 +261,10 @@ if (!reduceMotion.matches) {
     const arrival = new IntersectionObserver((entries) => {
         entries.filter((entry) => entry.isIntersecting).forEach(({ target }, i) => {
             arrival.unobserve(target);
-            target.style.animationDelay = i * 80 + 'ms';
+            target.style.animationDelay = i * 50 + 'ms';
             target.classList.replace('waiting', 'arrived');
         });
-    });
+    }, { rootMargin: '0px 0px 120px' });
 
     document.querySelectorAll('.project, .all, .job, .stack dl > div, .about > *, main h2').forEach((block) => {
         if (block.getBoundingClientRect().top > window.innerHeight) {
