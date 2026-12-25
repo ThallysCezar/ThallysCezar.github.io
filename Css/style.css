@@ -303,7 +303,7 @@ section {
   min-height: min(calc(100vh - 64px), 860px);
   padding-top: clamp(36px, 7vh, 84px);
   padding-bottom: 260px;
-  background: #141a3c;
+  background: #101a42;
   overflow: hidden;
 }
 
@@ -319,7 +319,7 @@ section {
 }
 
 .home p {
-  max-width: min(31em, 50vw);
+  max-width: min(29em, 42vw);
   margin: 24px 0;
   font-size: 19px;
 }
@@ -1130,6 +1130,17 @@ section {
   }
 }
 
+/* the house goes under the text (same limit as createHouse in js/scenes.js) */
+@media (max-width: 858px) {
+  .home {
+    padding-bottom: 540px;
+  }
+
+  .home p {
+    max-width: 31em;
+  }
+}
+
 @media (max-width: 640px) {
   .trail {
     --size: 1.5;
@@ -1137,11 +1148,6 @@ section {
 
   .home {
     padding-top: 32px;
-    padding-bottom: 345px;
-  }
-
-  .home p {
-    max-width: none;
   }
 
   .home h1 {
