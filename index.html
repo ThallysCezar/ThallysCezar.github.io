@@ -1,29 +1,55 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/img/icone.png" />
-    <title>Responsive Personal Portfolio Website Desgin</title>
+    <title>Thallys Cézar | Java Backend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Thallys Cézar, backend developer working with Java and Spring Boot. Projects, experience, skills and contact."
+    />
+    <link rel="canonical" href="https://thallyscezar.github.io/" />
+    <link rel="icon" href="img/icone.png" />
+    <meta name="theme-color" content="#1f242d" />
 
-    <!-- box icons -->
+    <!-- link preview (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thallyscezar.github.io/" />
+    <meta property="og:title" content="Thallys Cézar | Java Backend Developer" />
+    <meta
+      property="og:description"
+      content="Backend developer working with Java and Spring Boot. Projects, experience, skills and contact."
+    />
+    <meta property="og:image" content="https://thallyscezar.github.io/img/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-
-    <!-- custom css -->
     <link rel="stylesheet" href="Css/style.css" />
   </head>
   <body>
-    <!-- header desginer -->
+    <!-- Header -->
     <header class="header">
-      <a href="#" class="logo">Portfolio</a>
+      <a href="#home" class="logo">Portfolio</a>
 
-      <i class="bx bx-menu" id="menu-icon"></i>
+      <button
+        type="button"
+        id="menu-icon"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="navbar"
+      >
+        <svg class="icon icon-open" aria-hidden="true"><use href="img/icons.svg#menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="img/icons.svg#close"></use></svg>
+      </button>
 
-      <nav class="navbar">
+      <nav class="navbar" id="navbar">
         <a href="#home" class="active">Home</a>
         <a href="#about">About</a>
         <a href="#education">Education</a>
@@ -34,12 +60,13 @@
       </nav>
     </header>
 
-    <!-- Home sectio desing -->
+    <main>
+    <!-- Home section -->
     <section class="home" id="home">
       <div class="home-content">
-        <h3>Hello, It's Me</h3>
-        <h1>Thallys Cezar</h1>
-        <h3>And I'm a <span class="multiple-text"></span></h3>
+        <p class="subtitle">Hello, It's Me</p>
+        <h1>Thallys Cézar</h1>
+        <p class="subtitle">And I'm a <span class="multiple-text">Backend Developer with Spring Boot</span></p>
         <p>
           I am a person who is passionate about programming and technology. I
           have experience in back-end programming, working with Java and Spring
@@ -56,30 +83,22 @@
           for projects involving ESP32 programming.
         </p>
         <div class="social-media">
-          <a href="https://github.com/thallyscezar" target="_blank"
-            ><i class="bx bxl-github"></i
-          ></a>
-          <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank"
-            ><i class="bx bxl-linkedin"></i
-          ></a>
-          <a href="https://www.facebook.com/thallys.cezar/" target="_blank"
-            ><i class="bx bxl-meta"></i
-          ></a>
-          <a href="https://www.instagram.com/thallyscezar/" target="_blank"
-            ><i class="bx bxl-instagram"></i
-          ></a>
+          <a href="https://github.com/thallyscezar" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg></a>
+          <a href="https://www.linkedin.com/in/thallyscezar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg></a>
+          <a href="https://www.facebook.com/thallys.cezar/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#meta"></use></svg></a>
+          <a href="https://www.instagram.com/thallyscezar/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"></use></svg></a>
         </div>
-        <a href="#" class="btn" id="btn-download">Download CV</a>
+        <a href="assets/CV/curriculo.pdf" download="curriculo-thallys-cezar.pdf" class="btn">Download CV</a>
       </div>
       <div class="home-img">
-        <img src="img/home.png" alt="" />
+        <img src="img/home.webp" alt="Thallys Cézar" width="1000" height="1333" fetchpriority="high" />
       </div>
     </section>
 
-    <!-- About section desing -->
+    <!-- About section -->
     <section class="about" id="about">
       <div class="about-img">
-        <img src="img/about.png" alt="about me" />
+        <img src="img/about.webp" alt="Thallys Cézar smiling" width="1000" height="1333" loading="lazy" />
       </div>
 
       <div class="about-content">
@@ -123,9 +142,9 @@
             <div class="education-content">
               <div class="content">
                 <div class="year">
-                  <i class="bx bxs-calendar"> 2022 - 2024</i>
+                  <svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar"></use></svg> 2022 - 2024
                 </div>
-                <h3>Análise e Desenvolvimento de Sistemas - UNINASSAU</h3>
+                <h3 lang="pt-BR">Análise e Desenvolvimento de Sistemas - UNINASSAU</h3>
                 <p>
                   The Systems Analysis and Development course at Uninassau is a
                   higher education course that enables students to analyse,
@@ -137,7 +156,7 @@
             <div class="education-content">
               <div class="content">
                 <div class="year">
-                  <i class="bx bxs-calendar"> 2020 - 2022</i>
+                  <svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar"></use></svg> 2020 - 2022
                 </div>
                 <h3>Electronics Technician - IFPE</h3>
                 <p>
@@ -151,9 +170,9 @@
             <div class="education-content">
               <div class="content">
                 <div class="year">
-                  <i class="bx bxs-calendar"> 2009 - 2016</i>
+                  <svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar"></use></svg> 2009 - 2016
                 </div>
-                <h3>Ensino - Colégio Militar do Recife</h3>
+                <h3 lang="pt-BR">Ensino - Colégio Militar do Recife</h3>
                 <p>
                   I studied at the Colégio Militar do Recife from primary school
                   to high school. It was an amazing and enriching educational
@@ -170,7 +189,7 @@
             <div class="education-content">
               <div class="content">
                 <div class="year">
-                  <i class="bx bxs-calendar"> 04/2020 - 08/2020</i>
+                  <svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar"></use></svg> 04/2020 - 08/2020
                 </div>
                 <h3>IMPACTA TELECOM - RECIFE</h3>
                 <p>
@@ -187,7 +206,7 @@
             <div class="education-content">
               <div class="content">
                 <div class="year">
-                  <i class="bx bxs-calendar"> 09/2020 - 02/2021</i>
+                  <svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar"></use></svg> 09/2020 - 02/2021
                 </div>
                 <h3>Scholarship for programming in C++ arduino</h3>
                 <p>
@@ -205,11 +224,11 @@
             <div class="education-content">
               <div class="content">
                 <div class="year">
-                  <i class="bx bxs-calendar"> 10/2022 - Currently</i>
+                  <svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar"></use></svg> 10/2022 - Currently
                 </div>
                 <h3>Studying and Developing Java with Spring Boot</h3>
                 <p>
-                  I starting with a focus on VTEX, particularly VTEX IO. I
+                  I started with a focus on VTEX, particularly VTEX IO. I
                   worked on integrating e-commerce platforms using React for
                   dynamic user interfaces. Subsequently, I gained proficiency in
                   C# and ASP.NET, specifically in managing SQL Server databases.
@@ -230,39 +249,39 @@
       </div>
     </section>
 
-    <!-- Skills section desing -->
+    <!-- Skills section -->
     <section class="skills" id="skills">
       <h2 class="heading">My <span>Skills</span></h2>
 
       <div class="skills-row">
         <div class="skills-column">
-          <h3 class="title">Coding SKills</h3>
+          <h3 class="title">Coding Skills</h3>
 
           <div class="skills-box">
             <div class="skills-content">
               <div class="progress">
                 <h3>Java + SpringBoot<span>90%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 90%"></span></div>
               </div>
 
               <div class="progress">
-                <h3>HTML & CSS<span>80%</span></h3>
-                <div class="bar"><span></span></div>
+                <h3>HTML &amp; CSS<span>80%</span></h3>
+                <div class="bar"><span style="width: 80%"></span></div>
               </div>
 
               <div class="progress">
                 <h3>C# <span>70%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 70%"></span></div>
               </div>
 
               <div class="progress">
                 <h3>React <span>60%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 60%"></span></div>
               </div>
 
               <div class="progress">
-                <h3>JavaScrip <span>50%</span></h3>
-                <div class="bar"><span></span></div>
+                <h3>JavaScript <span>50%</span></h3>
+                <div class="bar"><span style="width: 50%"></span></div>
               </div>
             </div>
           </div>
@@ -275,27 +294,27 @@
             <div class="skills-content">
               <div class="progress">
                 <h3>Backend Development <span>90%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 90%"></span></div>
               </div>
 
               <div class="progress">
                 <h3>Frontend Development <span>70%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 70%"></span></div>
               </div>
 
               <div class="progress">
                 <h3>Programming arduino in C++ <span>70%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 70%"></span></div>
               </div>
 
               <div class="progress">
                 <h3>VTEX IO Development <span>50%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 50%"></span></div>
               </div>
 
               <div class="progress">
                 <h3>Programming in Language C <span>65%</span></h3>
-                <div class="bar"><span></span></div>
+                <div class="bar"><span style="width: 65%"></span></div>
               </div>
             </div>
           </div>
@@ -305,29 +324,29 @@
 
     <!-- Services section design -->
     <section class="services" id="services">
-      <h2 class="heading">Our <span>Services</span></h2>
+      <h2 class="heading">My <span>Services</span></h2>
 
       <div class="services-container">
         <div class="services-box">
-          <i class="bx bx-code-alt"></i>
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#code"></use></svg>
           <h3>BackEnd Development</h3>
           <p>
             I offer my services as a seasoned backend developer, specializing in
-            Java and Spring Boot. In addition to my Java expertise.
+            Java and Spring Boot.
           </p>
         </div>
 
         <div class="services-box">
-          <i class="bx bxl-graphql"></i>
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#graphql"></use></svg>
           <h3>FrontEnd Development</h3>
           <p>
             I offer services as a Front-End developer with experience in React,
-            Javascript, TypeScript, Angular, HTML&CSS, TailwindCSS and SCSS.
+            JavaScript, TypeScript, Angular, HTML &amp; CSS, TailwindCSS and SCSS.
           </p>
         </div>
 
         <div class="services-box">
-          <i class="bx bxs-mouse-alt"></i>
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#mouse"></use></svg>
           <h3>Electronics Technician</h3>
           <p>
             I offer services related to Arduino and C++, including electronics,
@@ -339,146 +358,136 @@
 
     <!-- Portfolio section design -->
     <section class="portfolio" id="portfolio">
-      <h2 class="heading">Latest <span>Project</span></h2>
+      <h2 class="heading">Latest <span>Projects</span></h2>
 
       <div class="portfolio-container">
-        <div class="portfolio-box">
-          <img src="img/project5.jpg" alt="project 1" />
-          <div class="portfolio-layer">
-            <h4>Car Rental Application</h4>
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="img/project1.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>Car Rental Application</h3>
             <p>
-              CRUD developed using ASP.NET Core MVC, RazorPages, MySQL, and
-              Entity Framework Core technologies.
+              CRUD developed using ASP.NET Core MVC, RazorPages, MySQL, and Entity Framework Core technologies.
             </p>
-            <a
-              href="https://github.com/ThallysCezar/System-manager-ASP.NETCore"
-              target="_blank"
-              ><i class="bx bx-link-external"></i
-            ></a>
+            <a href="https://github.com/ThallysCezar/System-manager-ASP.NETCore" target="_blank" rel="noopener" aria-label="View on GitHub: Car Rental Application"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a
+            >
           </div>
-        </div>
+        </article>
 
-        <div class="portfolio-box">
-          <img src="img/project2.jpg" alt="project 2" />
-          <div class="portfolio-layer">
-            <h4>GameChess</h4>
-            <p>C# program that allows you to play chess in console mode.</p>
-            <a href="https://github.com/ThallysCezar/GameChess" target="_blank"
-              ><i class="bx bx-link-external"></i
-            ></a>
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="img/project2.webp" alt="" width="900" height="600" loading="lazy" />
           </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="img/project3.jpg" alt="project 3" />
-          <div class="portfolio-layer">
-            <h4>Project Nina</h4>
+          <div class="portfolio-info">
+            <h3>GameChess</h3>
             <p>
-              CRUD application with a login screen, authentication and
-              consumption of a fake API in Angular.
+              C# program that allows you to play chess in console mode.
             </p>
-            <a href="https://github.com/ThallysCezar/App_Nina" target="_blank"
-              ><i class="bx bx-link-external"></i
-            ></a>
+            <a href="https://github.com/ThallysCezar/GameChess" target="_blank" rel="noopener" aria-label="View on GitHub: GameChess"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a
+            >
           </div>
-        </div>
+        </article>
 
-        <div class="portfolio-box">
-          <img src="img/project4.jpg" alt="project 4" />
-          <div class="portfolio-layer">
-            <h4>DS Meta</h4>
-            <p>
-              Site Built using technologies: HTML, CSS, TypeScript, React, Java
-              and Spring Boot, hosted on Heroku and Netlify.
-            </p>
-            <a
-              href="https://github.com/ThallysCezar/project-devsuperior-spring-react"
-              target="_blank"
-              ><i class="bx bx-link-external"></i
-            ></a>
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="img/project3.webp" alt="" width="900" height="600" loading="lazy" />
           </div>
-        </div>
+          <div class="portfolio-info">
+            <h3>Project Nina</h3>
+            <p>
+              CRUD application with a login screen, authentication and consumption of a fake API in Angular.
+            </p>
+            <a href="https://github.com/ThallysCezar/App_Nina" target="_blank" rel="noopener" aria-label="View on GitHub: Project Nina"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
 
-        <div class="portfolio-box">
-          <img src="img/project5.jpg" alt="project 5" />
-          <div class="portfolio-layer">
-            <h4>ReciclaRec</h4>
-            <p>
-              This project was made with React, Bootstrap and React-Icons.
-              Hosted on Netlify.
-            </p>
-            <a
-              href="https://github.com/ThallysCezar/FaculdadeReciclaRec"
-              target="_blank"
-              ><i class="bx bx-link-external"></i
-            ></a>
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="img/project4.webp" alt="" width="900" height="600" loading="lazy" />
           </div>
-        </div>
+          <div class="portfolio-info">
+            <h3>DS Meta</h3>
+            <p>
+              Site built using technologies: HTML, CSS, TypeScript, React, Java and Spring Boot, hosted on Heroku and Netlify.
+            </p>
+            <a href="https://github.com/ThallysCezar/project-devsuperior-spring-react" target="_blank" rel="noopener" aria-label="View on GitHub: DS Meta"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
 
-        <div class="portfolio-box">
-          <img src="img/project6.jpg" alt="project 6" />
-          <div class="portfolio-layer">
-            <h4>Game MataMosquito</h4>
-            <p>
-              Project in JavaScript, HTML and CSS, using resources from an
-              online course.
-            </p>
-            <a
-              href="https://github.com/ThallysCezar/Game_MataMosquito"
-              target="_blank"
-              ><i class="bx bx-link-external"></i
-            ></a>
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="img/project5.webp" alt="" width="900" height="600" loading="lazy" />
           </div>
-        </div>
+          <div class="portfolio-info">
+            <h3>ReciclaRec</h3>
+            <p>
+              This project was made with React, Bootstrap and React-Icons. Hosted on Netlify.
+            </p>
+            <a href="https://github.com/ThallysCezar/FaculdadeReciclaRec" target="_blank" rel="noopener" aria-label="View on GitHub: ReciclaRec"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
+
+        <article class="portfolio-box">
+          <div class="portfolio-img">
+            <img src="img/project6.webp" alt="" width="900" height="600" loading="lazy" />
+          </div>
+          <div class="portfolio-info">
+            <h3>Game MataMosquito</h3>
+            <p>
+              Project in JavaScript, HTML and CSS, using resources from an online course.
+            </p>
+            <a href="https://github.com/ThallysCezar/Game_MataMosquito" target="_blank" rel="noopener" aria-label="View on GitHub: Game MataMosquito"
+              >View on GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#external"></use></svg></a
+            >
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- Contact section design -->
     <section class="contact" id="contact">
       <h2 class="heading">Contact <span>Me!</span></h2>
-      <form action="mailto:thallyspequeno@outlook.com" method="post">
-        <div class="input-box">
-          <input type="text" id="name" placeholder="Full Name" required />
-          <input type="email" id="email" placeholder="Email Address" required />
+      <div class="contact-content">
+        <p>Send me an email or a message on LinkedIn.</p>
+        <p class="contact-email" id="contact-email">thallyspequeno@outlook.com</p>
+        <div class="contact-actions">
+          <a href="mailto:thallyspequeno@outlook.com" class="btn"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#envelope"></use></svg> Send email</a>
+          <button type="button" class="btn btn-outline" id="copy-email" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#copy"></use></svg> <span>Copy address</span></button>
+          <a
+            href="https://www.linkedin.com/in/thallyscezar/"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline"
+            ><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg> LinkedIn</a
+          >
         </div>
-        <div class="input-box">
-          <input
-            type="number"
-            id="phone"
-            placeholder="Mobile Number"
-            required
-          />
-          <input type="text" placeholder="Your text" />
-        </div>
-        <textarea
-          name=""
-          id="message"
-          cols="30"
-          rows="10"
-          placeholder="Your Message"
-        ></textarea>
-        <input type="submit" value="Send Message" class="btn" />
-      </form>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
     </section>
 
-    <!-- Footer design -->
+    </main>
+
+    <!-- Footer -->
     <footer class="footer">
       <div class="footer-text">
-        <p>Copyright &copy; 2023 by Thallys Cézar | All Rights Reserverd.</p>
+        <p>Copyright &copy; 2026 Thallys Cézar | All Rights Reserved.</p>
       </div>
 
       <div class="footer-iconTop">
-        <a href="#home"><i class="bx bxs-arrow-to-top"></i></a>
+        <a href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#top"></use></svg></a>
       </div>
     </footer>
 
-    <!-- scroll reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- typed js -->
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-
-    <!-- Custom JS -->
+    <script src="js/typed.umd.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>
