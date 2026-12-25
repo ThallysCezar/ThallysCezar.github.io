@@ -596,6 +596,7 @@ if (trail) {
     let stops = [];
     let lastY = window.scrollY;
     let found = -1;
+    let side = 1;
     let resting = 0;
     let waiting = false;
 
@@ -607,15 +608,16 @@ if (trail) {
         const count = stops.filter((stop) => progress >= stop).length;
 
         trail.classList.toggle('visible', y > start && y < end);
-        walker.style.transform = `translateX(${Math.round(progress * width)}px)`;
 
         if (y !== lastY) {
-            walker.classList.toggle('back', y < lastY);
+            side = y < lastY ? -1 : 1;
             walker.classList.add('walking');
             clearTimeout(resting);
             resting = setTimeout(() => walker.classList.remove('walking'), 160);
             lastY = y;
         }
+
+        walker.style.transform = `translateX(${Math.round(progress * width)}px) scaleX(${side})`;
 
         if (count !== found) {
             found = count;
@@ -629,7 +631,8 @@ if (trail) {
         const screen = window.innerHeight;
         const top = (id) => document.getElementById(id).getBoundingClientRect().top + window.scrollY;
 
-        start = top('projects') - screen * 0.75;
+        /* he leaves home when most of the room is out of sight */
+        start = Math.max(top('projects') - screen * 0.75, document.getElementById('home').offsetHeight * 0.6);
         end = top('contact') - screen * 0.6;
         width = trail.clientWidth - walker.offsetWidth;
         stops = items.map((item) => Math.max((top(item.dataset.item) - screen * 0.35 - start) / (end - start), 0.06));

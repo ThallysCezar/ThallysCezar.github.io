@@ -993,10 +993,6 @@ section {
   animation: walk 0.5s steps(4) infinite;
 }
 
-.walker.back {
-  scale: -1 1;
-}
-
 @keyframes walk {
   from {
     transform: translateX(-20%);

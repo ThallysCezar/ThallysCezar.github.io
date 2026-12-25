@@ -273,3 +273,13 @@ if (!reduceMotion.matches) {
         }
     });
 }
+
+/* After the page loads, prepare the images below so that scrolling never waits for them */
+window.addEventListener('load', () => {
+    const idle = window.requestIdleCallback || setTimeout;
+
+    idle(() => document.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+        image.loading = 'eager';
+        image.decode().catch(() => {});
+    }));
+});
