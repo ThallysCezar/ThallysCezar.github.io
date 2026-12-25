@@ -84,6 +84,46 @@ function drawCastle(ctx, x, y, wall = '#2b4270', dark = '#1c2d52') {
     });
 }
 
+/* Glowing mist that circles something. Each ring is a ribbon going around an ellipse;
+   "hides" tells which points are behind the thing (or behind something closer) */
+function drawMist(ctx, rings, t, hides) {
+    rings.forEach(({ x, y, r, speed, size = 2.6 }, n) => {
+        const points = Math.round(r * size * 0.8);
+
+        for (let i = 0; i < points; i++) {
+            const along = i / points;
+            const angle = t * speed + n * 2.3 + along * size;
+            const front = Math.sin(angle) > 0;
+            const px = Math.round(x + Math.cos(angle) * r);
+            const py = Math.round(y + Math.sin(angle) * r * 0.24 + Math.sin(angle * 3 + t + n) * 2);
+
+            /* torn in places, like smoke */
+            if (hides(px, py, front) || Math.sin(angle * 6 + n * 2 - t * 0.7) > 0.8) {
+                continue;
+            }
+
+            /* thin at both ends, brighter in the middle */
+            const body = Math.sin(along * Math.PI);
+            ctx.fillStyle = 'rgba(214, 48, 110, 0.12)';
+            ctx.fillRect(px - 2, py - 3, 5, body > 0.4 ? 8 : 5);
+            ctx.fillStyle = 'rgba(214, 48, 110, 0.25)';
+            ctx.fillRect(px - 1, py - 1, 3, body > 0.4 ? 4 : 3);
+            paint(ctx, front ? '#ee4a80' : '#a52f62', px, py, 2, body > 0.5 ? 2 : 1);
+
+            if (front && body > 0.65 && i % 5 < 3) {
+                paint(ctx, '#ffb3c8', px, py);
+            }
+        }
+    });
+}
+
+/* His house far away, with the light on */
+function drawFarHouse(ctx, x, ground) {
+    [3, 5, 7, 9, 11].forEach((size, row) => paint(ctx, '#a8323f', x + 6 - (size - 1) / 2, ground - 11 + row, size, 1));
+    paint(ctx, '#e3d3ae', x + 2, ground - 6, 9, 6);
+    paint(ctx, '#ffd76b', x + 4, ground - 4, 5, 3);
+}
+
 function drawPine(ctx, x, ground, size, color) {
     for (let i = 0; i < size; i++) {
         const half = Math.floor((i % 7) * 0.8 + i * 0.22);
@@ -156,7 +196,7 @@ function createHouse(w, h) {
     const stacked = w < 287;
     const ground = h - (stacked ? 24 : 32);
     const wide = w >= 430;
-    /* where there is room, the house is wider and has a desk with his laptop */
+    /* where there is room, the house is wider and has a desk for his laptop */
     const office = stacked ? w >= 170 : w >= 340;
     const house = { w: office ? 156 : 126, h: 76, roof: 48 };
     house.x = stacked ? Math.round((w - house.w) / 2) : w - house.w - (wide ? 60 : office ? 9 : 14);
@@ -168,12 +208,16 @@ function createHouse(w, h) {
     const floor = view.y + view.h - 20;
     const tv = { x: view.x + 4, y: floor - 25, w: 50, h: 31 };
     const seat = { x: view.x + 60, y: floor - 25 };
-    const desk = { x: view.x + 118, y: floor + 3, w: 24 };
+    /* the laptop is on a desk or, in the narrow house, on a shelf */
+    const desk = office ? { x: view.x + 114, y: floor + 3, w: 28 } : { x: view.x + 94, y: view.y + 18, w: 19 };
+    const screen = { w: office ? 22 : 15, h: office ? 14 : 11 };
+    screen.x = desk.x + Math.round((desk.w - screen.w) / 2);
+    screen.y = desk.y - 4 - screen.h;
     const attic = { x: house.x + house.w / 2 - 21, y: house.y - 34, w: 42, h: 28 };
-    /* the moon, with the villain in front of it */
-    const moon = stacked
-        ? { x: house.x + 22, y: top - 20, r: 11, ray: 18 }
-        : { x: house.x + house.w - 28, y: Math.max(top - 46, 36), r: 19, ray: 31 };
+    const castle = {
+        x: stacked ? house.x + 54 : Math.round(Math.max(house.x - 62, w * 0.5)),
+        y: stacked ? top - 12 : Math.max(top - 42, 32)
+    };
     const chimney = { x: house.x + house.w - 28, y: top - 4 };
 
     /* A shield with a winged bird, a tribute to the adventure games he likes */
@@ -265,8 +309,7 @@ function createHouse(w, h) {
 
     /* The castle on its hill, behind the house */
     function drawKingdom(ctx) {
-        const x = stacked ? house.x + 54 : Math.round(Math.max(house.x - 62, w * 0.5));
-        const y = stacked ? top - 12 : Math.max(top - 42, 32);
+        const { x, y } = castle;
 
         for (let row = 0; y + 46 + row < ground; row++) {
             const half = Math.round(44 + row * 1.5 + Math.sin(row / 4) * 2);
@@ -371,18 +414,20 @@ function createHouse(w, h) {
         paint(ctx, '#0b0f14', tv.x + 2, tv.y + 2, 46, 27);
         drawCube(ctx, tv.x + 34, tv.y - 10);
 
+        const { x: left, y: board, w: size } = desk;
+
         if (office) {
-            const { x: left, y: board, w: size } = desk;
             [left + 1, left + size - 4].forEach((leg) => {
                 paint(ctx, '#0b0f14', leg - 1, board + 3, 5, 15);
                 paint(ctx, '#7a4c2c', leg, board + 3, 3, 14);
             });
-            paint(ctx, '#0b0f14', left - 1, board - 1, size + 2, 5);
-            paint(ctx, '#a8713f', left, board, size, 3);
-            paint(ctx, '#0b0f14', left + 1, board - 18, 22, 16);
-            paint(ctx, '#5b6376', left + 2, board - 17, 20, 14);
-            paint(ctx, '#93a9c4', left + 1, board - 2, 22, 2);
         }
+
+        paint(ctx, '#0b0f14', left - 1, board - 1, size + 1, 5);
+        paint(ctx, '#a8713f', left, board, size, 3);
+        paint(ctx, '#0b0f14', screen.x - 2, screen.y - 2, screen.w + 4, screen.h + 4);
+        paint(ctx, '#5b6376', screen.x - 1, screen.y - 1, screen.w + 2, screen.h + 2);
+        paint(ctx, '#93a9c4', screen.x - 2, board - 2, screen.w + 4, 2);
 
         paint(ctx, '#a8713f', view.x - 5, view.y + view.h + 2, view.w + 10, 3);
         paint(ctx, '#0b0f14', view.x - 5, view.y + view.h + 5, view.w + 10, 1);
@@ -399,12 +444,11 @@ function createHouse(w, h) {
             paint(ctx, '#7f93b8', from + random() * (w - from), y);
         }
 
-        for (let i = 4; i > 0; i--) {
-            drawDisc(ctx, 'rgba(217, 119, 87, 0.1)', moon.x, moon.y, moon.r + i * 3);
+        if (stacked) {
+            drawMoon(ctx, house.x + 16, top - 14, 8);
+        } else {
+            drawMoon(ctx, house.x + house.w - 22, Math.max(top - 48, 20), 14);
         }
-
-        drawDisc(ctx, '#ffc79a', moon.x, moon.y, moon.r);
-        drawDisc(ctx, '#fff1d6', moon.x, moon.y, moon.r - 2);
 
         drawHills(ctx, w, h, '#1c3763', ground - 26, 6, 38);
         drawKingdom(ctx);
@@ -460,79 +504,87 @@ function createHouse(w, h) {
         [[2, 1, '#dfe8f2']], [[0, 7, '#5c719c']], [[0, 1, '#dfe8f2']]
     ];
 
+    /* Small pixel versions of the symbols of Claude and Gemini */
+    const CLAUDE = {
+        colors: ['#e08560'],
+        rows: ['.....#.....', '.#...#...#.', '..#..#..#..', '...#.#.#...', '....###....', '###########',
+            '....###....', '...#.#.#...', '..#..#..#..', '.#...#...#.', '.....#.....']
+    };
+    const GEMINI = {
+        colors: ['#4f8df7', '#7d86f5', '#b07be0', '#e58aa8'],
+        rows: ['.....#.....', '.....#.....', '....###....', '....###....', '..#######..', '###########',
+            '..#######..', '....###....', '....###....', '.....#.....', '.....#.....']
+    };
+
     function drawCode(ctx, t) {
-        const x = desk.x + 3;
-        const y = desk.y - 16;
+        const { x, y } = screen;
         const typed = t * 9 + 100;
         const row = Math.floor(typed / 16);
         const first = Math.max(row - 3, 0);
 
-        paint(ctx, '#0f1420', x, y, 18, 12);
+        /* the code gives way to the assistants he works with, one after the other */
+        const cycle = t % 12;
+        const slide = [[5, 0], [5.6, 1], [8, 1], [8.6, 2], [11.4, 2], [12, 3]];
+        const next = slide.findIndex(([time]) => cycle < time);
+        const [from, start] = slide[next - 1] || [0, 0];
+        const [until, stop] = slide[next];
+        const shift = Math.round((start + ((stop - start) * (cycle - from)) / (until - from)) * screen.w);
 
-        for (let i = 0; i < 4 && first + i <= row; i++) {
-            const limit = first + i === row ? typed % 16 : 16;
-            const line = y + 1 + i * 3;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, screen.w, screen.h);
+        ctx.clip();
+        paint(ctx, '#0f1420', x, y, screen.w, screen.h);
 
-            CODE[(first + i) % CODE.length].forEach(([from, size, color]) => {
-                if (from < limit) {
-                    paint(ctx, color, x + 2 + from, line, Math.ceil(Math.min(size, limit - from)), 2);
-                }
-            });
+        [0, 3].forEach((page) => {
+            const left = x + page * screen.w - shift;
 
-            if (first + i === row && Math.floor(t * 3) % 2) {
-                paint(ctx, '#fff8e7', x + 2 + Math.min(limit, 14), line, 1, 2);
+            for (let i = 0; i < 4 && first + i <= row; i++) {
+                const limit = first + i === row ? typed % 16 : 16;
+                const line = y + 1 + i * 3;
+
+                CODE[(first + i) % CODE.length].forEach(([begin, size, color]) => {
+                    if (begin < limit) {
+                        paint(ctx, color, left + 2 + begin, line, Math.ceil(Math.min(size, limit - begin)), 2);
+                    }
+                });
             }
-        }
+        });
+
+        [CLAUDE, GEMINI].forEach(({ rows, colors }, i) => {
+            const left = x + (i + 1) * screen.w - shift + Math.round((screen.w - 11) / 2);
+
+            rows.forEach((line, dy) => [...line].forEach((cell, dx) => {
+                if (cell === '#') {
+                    paint(ctx, colors[Math.floor((dx * colors.length) / 11)], left + dx, y + Math.floor((screen.h - 11) / 2) + dy);
+                }
+            }));
+        });
+        ctx.restore();
     }
 
-    /* The villain in the sky: a shadow shaped like a spark that eclipses the moon,
-       a wink to the AI that helps him at work */
-    function drawVillain(ctx, t, hits) {
-        const angry = t - hits.last < 0.6;
-        const big = moon.ray > 20;
-        const rays = [1, 0.8, 0.94, 0.74, 1, 0.84, 0.92, 0.78, 0.98, 0.82, 0.9];
-        const core = Math.round(moon.ray * 0.36);
-        const glow = angry || Math.sin(t * 1.6) > 0.6 ? '#ffb07c' : '#d97757';
+    /* Mist around the castle, hidden by the house and by the far side of the towers */
+    function drawCurse(ctx, t) {
+        const { x, y } = castle;
+        const rings = [
+            { x: x + 30, y: y - 12, r: 19, speed: 0.55, size: 3 },
+            { x: x + 30, y: y + 6, r: 41, speed: 0.4 },
+            { x: x + 30, y: y + 24, r: 45, speed: 0.5, size: 2.2 },
+            { x: x + 30, y: y + 42, r: 42, speed: 0.36, size: 2.8 }
+        ];
 
-        [[glow, 1], ['#160d22', 0]].forEach(([color, edge]) => {
-            rays.forEach((size, i) => {
-                const angle = (i / rays.length) * Math.PI * 2 - Math.PI / 2 + Math.sin(t * 0.5) * 0.08;
-                const reach = moon.ray * size * (1 + Math.sin(t * 1.8 + i * 1.9) * 0.06) + edge;
+        drawMist(ctx, rings, t, (px, py, front) => {
+            const row = py - top + 2;
+            const slope = Math.max(30 * (1 - row / house.roof) - 9, -9);
+            const behindHouse = row >= 0 && px > house.x + slope && px < house.x + house.w - slope;
+            const behindChimney = py >= chimney.y - 3 && px > chimney.x - 4 && px < chimney.x + 15;
+            const underText = !stacked && px < w * 0.475;
+            const insideCastle = py > y - 13 && px > x + 18 && px < x + 40
+                || py > y + 1 && (px > x - 8 && px < x + 8 || px > x + 50 && px < x + 66)
+                || py > y + 11 && px > x - 6 && px < x + 66;
 
-                for (let r = core - 2; r < reach; r++) {
-                    const thick = Math.max(Math.round((big ? 5 : 3) * (1 - r / (moon.ray * 1.35))), 1) + edge * 2;
-                    paint(ctx, color, moon.x + Math.cos(angle) * r - thick / 2 + 0.5, moon.y + Math.sin(angle) * r - thick / 2 + 0.5, thick, thick);
-                }
-            });
-            drawDisc(ctx, color, moon.x, moon.y, core + edge);
+            return behindHouse || behindChimney || underText || (!front && insideCastle);
         });
-
-        /* eyes and grin */
-        const blink = t % 5 > 4.8 && !angry;
-        const eye = angry ? '#fff1d6' : '#ff9d3d';
-
-        [-1, 1].forEach((side) => {
-            const x = moon.x + side * (big ? 5 : 3);
-
-            if (blink) {
-                paint(ctx, eye, x - 1, moon.y - 1, 3, 1);
-            } else if (big) {
-                paint(ctx, eye, x - 2, moon.y - 2, 5, 2);
-                paint(ctx, eye, x + side * 2, moon.y - 4, 1, 2);
-                paint(ctx, eye, x + side, moon.y - 3, 1, 1);
-                paint(ctx, '#a8323f', x - side, moon.y - 2, 1, 2);
-            } else {
-                paint(ctx, eye, x - 1, moon.y - 1, 3, 1);
-                paint(ctx, eye, x + side, moon.y - 2, 1, 1);
-            }
-        });
-
-        if (big) {
-            [-4, -2, 0, 2, 4].forEach((x) => paint(ctx, eye, moon.x + x, moon.y + 4 + (x === -4 || x === 4 ? -1 : 0), 1, 2));
-            paint(ctx, eye, moon.x - 3, moon.y + 4, 7, 1);
-        } else {
-            paint(ctx, eye, moon.x - 1, moon.y + 2, 3, 1);
-        }
     }
 
     function drawSmoke(ctx, t) {
@@ -609,13 +661,11 @@ function createHouse(w, h) {
     return {
         drawBack,
         draw(ctx, t, hits) {
-            drawVillain(ctx, t, hits);
+            drawCurse(ctx, t);
             drawSmoke(ctx, t);
             drawGame(ctx, t);
 
-            if (office) {
-                drawCode(ctx, t);
-            }
+            drawCode(ctx, t);
 
             /* he jumps on the seat when the scene is clicked */
             const jump = Math.min((t - hits.last) / 0.5, 1);
@@ -626,7 +676,7 @@ function createHouse(w, h) {
     };
 }
 
-/* Contact: the fight against the giant bug */
+/* Contact: he arrives at the castle and fights the giant bug in the throne room */
 function createBattle(w, h, narrow) {
     const ground = h - 36;
     const feet = ground + 16;
@@ -640,33 +690,175 @@ function createBattle(w, h, narrow) {
     let wonAt = -1;
     let seen = 0;
 
-    return {
-        drawBack(ctx) {
-            const random = randomizer(77);
-            drawSky(ctx, w, ground);
+    const pillars = narrow
+        ? [Math.round(w * 0.47)]
+        : [bug - 152, bug - 44, bug + 64, bug + 172].filter((x) => x > w * 0.42 && x < w + 12);
 
-            for (let i = 0; i < (w * h) / (narrow ? 1400 : 1000); i++) {
-                /* no stars behind the text */
-                const from = w * (narrow ? 0.75 : 0.45);
-                paint(ctx, '#7f93b8', from + random() * (w - from), random() * (ground - 60));
+    function drawOutside(ctx, x, y, width, height, home) {
+        const outside = document.createElement('canvas');
+        const art = outside.getContext('2d');
+        const random = randomizer(x + 3);
+        outside.width = width;
+        outside.height = height;
+        drawSky(art, width, height);
+
+        for (let i = 0; i < (width * height) / 60; i++) {
+            paint(art, '#7f93b8', random() * width, random() * height * 0.6);
+        }
+
+        drawHills(art, width, height, '#1b3a4e', height - 9, 2, 9);
+
+        if (home) {
+            drawFarHouse(art, Math.round(width / 2) - 6, height - 5);
+        }
+
+        paint(art, '#1f5a3c', 0, height - 5, width, 5);
+
+        /* round top */
+        for (let row = 0; row < width / 2; row++) {
+            const half = Math.round(Math.sqrt((width / 2) ** 2 - (width / 2 - row) ** 2));
+            art.clearRect(0, row, width / 2 - half, 1);
+            art.clearRect(width / 2 + half, row, width, 1);
+        }
+
+        for (let row = -3; row < height; row++) {
+            const depth = Math.min(row + 3, width / 2 + 3);
+            const half = Math.round(Math.sqrt((width / 2 + 3) ** 2 - (width / 2 + 3 - depth) ** 2));
+            paint(ctx, '#4a5675', x + width / 2 - half, y + row, half * 2, 1);
+        }
+
+        ctx.drawImage(outside, x, y);
+    }
+
+    function drawWindow(ctx, x, y, width, height, home) {
+        drawOutside(ctx, x, y, width, height, home);
+
+        if (!home) {
+            paint(ctx, '#2b3450', x + Math.round(width / 2) - 1, y, 2, height);
+            paint(ctx, '#2b3450', x, y + Math.round(height * 0.55), width, 2);
+        }
+
+        paint(ctx, '#5f6c8c', x - 5, y + height, width + 10, 3);
+    }
+
+    function drawBanner(ctx, x, y, tall) {
+        paint(ctx, '#c98f2b', x - 2, y - 2, 20, 2);
+        paint(ctx, '#8a2436', x, y, 16, tall);
+        paint(ctx, '#6b1a2a', x + 13, y, 3, tall);
+
+        for (let row = 0; row < 7; row++) {
+            paint(ctx, '#8a2436', x, y + tall + row, 7 - row, 1);
+            paint(ctx, '#6b1a2a', x + 9 + row, y + tall + row, 7 - row, 1);
+        }
+
+        [[7, 2], [6, 4], [5, 6], [4, 8]].forEach(([left, size], row) => paint(ctx, '#f4c95d', x + left, y + 9 + row * 2, size, 2));
+    }
+
+    function drawThrone(ctx, x) {
+        const y = ground - 66;
+        paint(ctx, '#0b0f14', x - 21, y - 1, 42, 70);
+        paint(ctx, '#6e5a2c', x - 20, y, 40, 68);
+        paint(ctx, '#c98f2b', x - 20, y, 40, 3);
+        paint(ctx, '#5a1a34', x - 15, y + 6, 30, 58);
+        paint(ctx, '#7a2646', x - 12, y + 9, 24, 40);
+        [-20, 0, 18].forEach((dx, i) => {
+            paint(ctx, '#0b0f14', x + dx - 2, y - (i === 1 ? 12 : 9), 6, i === 1 ? 12 : 9);
+            paint(ctx, '#f4c95d', x + dx - 1, y - (i === 1 ? 11 : 8), 4, i === 1 ? 11 : 8);
+        });
+        paint(ctx, '#e5555b', x, y - 8, 2, 3);
+    }
+
+    function drawHall(ctx) {
+        /* stone wall */
+        paint(ctx, '#161c33', 0, 0, w, ground);
+
+        for (let y = 0, row = 0; y < ground; y += 10, row++) {
+            paint(ctx, '#10152a', 0, y, w, 1);
+
+            for (let x = (row % 2) * 11; x < w; x += 22) {
+                paint(ctx, '#10152a', x, y, 1, 10);
             }
+        }
 
-            drawMoon(ctx, Math.round(w * 0.9), narrow ? 14 : 26, narrow ? 8 : 12);
-            drawHills(ctx, w, h, '#22406a', ground - 44, 7, 38);
-            drawCastle(ctx, Math.round(w * (narrow ? 0.36 : 0.46)), ground - (narrow ? 34 : 46));
-            drawHills(ctx, w, h, '#1b3a4e', ground - 20, 5, 27);
+        const random = randomizer(31);
 
-            for (let x = 4; x < w; x += 9 + random() * 9) {
-                drawPine(ctx, Math.round(x), ground, Math.round(14 + random() * 12), '#14323a');
+        for (let i = 0; i < (w * ground) / 1500; i++) {
+            const row = Math.floor((random() * ground) / 10);
+            const column = Math.floor((random() * w) / 22);
+            paint(ctx, '#1b2240', column * 22 + (row % 2) * 11 + 1, row * 10 + 1, 21, 9);
+        }
+
+        paint(ctx, '#2b3450', 0, 0, w, 5);
+        paint(ctx, '#0b0f14', 0, 5, w, 1);
+
+        /* the way in, with his house in the distance, and the windows */
+        if (narrow) {
+            drawWindow(ctx, 14, ground - 56, 28, 34, true);
+        } else {
+            const gate = Math.round(w * 0.07);
+            drawOutside(ctx, gate, ground - 52, 44, 52, true);
+            drawBanner(ctx, gate + 66, ground - 54, 32);
+
+            for (let i = 0; i < pillars.length; i++) {
+                const middle = pillars[i] + 7 + 54;
+
+                if (middle < w - 18 && Math.abs(middle - bug - 28) > 40) {
+                    drawWindow(ctx, middle - 15, ground - 92, 30, 56, false);
+                }
             }
+        }
 
-            drawGround(ctx, w, h, ground, random);
+        drawThrone(ctx, bug + 28);
 
+        pillars.forEach((x) => {
             if (!narrow) {
-                drawTree(ctx, Math.round(w * 0.95), ground);
-                drawBush(ctx, Math.round(w * 0.05), ground);
+                paint(ctx, '#0b0f14', x - 1, 6, 16, ground - 6);
+                paint(ctx, '#323c5c', x, 6, 14, ground - 6);
+                paint(ctx, '#465274', x + 2, 6, 3, ground - 6);
+                paint(ctx, '#252d48', x + 11, 6, 3, ground - 6);
+                paint(ctx, '#465274', x - 3, ground - 6, 20, 6);
+                paint(ctx, '#465274', x - 3, 6, 20, 5);
             }
-        },
+
+            /* torch */
+            for (let i = 4; i > 0; i--) {
+                drawDisc(ctx, 'rgba(255, 157, 61, 0.07)', x + 7, ground - 48, i * 5);
+            }
+
+            paint(ctx, '#0b0f14', x + 4, ground - 44, 7, 4);
+            paint(ctx, '#c98f2b', x + 5, ground - 43, 5, 2);
+            paint(ctx, '#7a4c2c', x + 6, ground - 41, 3, 8);
+        });
+
+        /* floor and carpet */
+        paint(ctx, '#2a3248', 0, ground, w, h - ground);
+        paint(ctx, '#56627f', 0, ground, w, 1);
+
+        for (let y = ground + 5, row = 0; y < h; y += 8, row++) {
+            paint(ctx, '#1d2438', 0, y, w, 1);
+
+            for (let x = (row % 2) * 14; x < w; x += 28) {
+                paint(ctx, '#1d2438', x, y, 1, 8);
+            }
+        }
+
+        paint(ctx, '#6b1a2a', 0, ground + 7, w, 15);
+        paint(ctx, '#8a2436', 0, ground + 9, w, 11);
+        paint(ctx, '#c98f2b', 0, ground + 8, w, 1);
+        paint(ctx, '#c98f2b', 0, ground + 20, w, 1);
+    }
+
+    function drawFlames(ctx, t) {
+        pillars.forEach((x, n) => {
+            [[5, 5], [5, 5], [4, 5], [3, 6], [1, 7]].forEach(([size], row) => {
+                const sway = row > 1 ? Math.round(Math.sin(t * 9 + n * 2 + row)) : 0;
+                paint(ctx, row < 2 ? '#ffd76b' : '#ff9d3d', x + 7 - Math.floor(size / 2) + sway, ground - 45 - row * 2, size, 2);
+            });
+        });
+    }
+
+    return {
+        drawBack: drawHall,
         draw(ctx, t, hits) {
             /* a click brings the next attack forward */
             if (hits.last > seen) {
@@ -682,6 +874,17 @@ function createBattle(w, h, narrow) {
                 lives = LIVES;
                 attackAt = t + 2;
             }
+
+            /* the mist comes from the bug and vanishes when he wins */
+            const middle = bug + 28;
+            const rings = [
+                { x: middle, y: ground - 62, r: 27, speed: 0.7, size: 2.8 },
+                { x: middle, y: ground - 40, r: 38, speed: 0.55 },
+                { x: middle, y: ground - 18, r: 43, speed: 0.65, size: 2.2 }
+            ];
+            const mist = (front) => wonAt < 0 && drawMist(ctx, rings, t, (px, py, near) => near !== front);
+            drawFlames(ctx, t);
+            mist(false);
 
             const since = t - attackAt;
             const reach = bug - hero - 42;
@@ -727,6 +930,7 @@ function createBattle(w, h, narrow) {
                 const lean = since < 0 ? Math.max(Math.sin(t * 2.2), 0) * -5 : push;
                 drawCast(ctx, hurt ? CAST.bugHurt : CAST.bug + (Math.floor(t * 3) % 2), bug + lean, feet - CAST.h + 1);
 
+                mist(true);
                 paint(ctx, '#0b0f14', bug + 8, feet - CAST.h - 7, 42, 5);
 
                 for (let i = 0; i < LIVES; i++) {
