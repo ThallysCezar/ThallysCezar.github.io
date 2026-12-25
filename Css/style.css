@@ -918,51 +918,53 @@ section {
   }
 }
 
-/* Trail: he walks along the bottom of the screen while the page scrolls */
+/* Trail: a small path on the right margin, outside the content */
 .trail {
-  --size: 2;
+  --size: 1;
   position: fixed;
   z-index: 9;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: calc(46px * var(--size));
-  background:
-    url("../img/pixel-grass-light.png") 0 calc(100% - 14px) / 128px 24px repeat-x,
-    linear-gradient(transparent calc(100% - 14px), #7a5636 0),
-    var(--night);
-  overflow: hidden;
+  top: 50%;
+  right: 6px;
+  width: calc(36px * var(--size));
+  height: min(340px, 56vh);
+  margin-top: 32px;
+  background: repeating-linear-gradient(#8a6a48 0 4px, transparent 4px 10px) 50% 0 / 4px 100% no-repeat;
   image-rendering: pixelated;
   pointer-events: none;
-  transform: translateY(100%);
+  opacity: 0;
   visibility: hidden;
-  transition: transform 0.3s ease-out, visibility 0.3s;
+  transform: translate(30px, -50%);
+  transition: transform 0.3s ease-out, opacity 0.3s, visibility 0.3s;
 }
 
 .trail.visible {
-  transform: none;
+  opacity: 1;
   visibility: visible;
+  transform: translate(0, -50%);
 }
 
 .trail > * {
   position: absolute;
-  bottom: 12px;
+  top: 0;
   left: 0;
 }
 
-.place {
-  margin-left: 4px;
+.trail .place {
+  top: -16px;
+  left: 50%;
+  width: calc(32px * var(--size));
+  height: calc(32px * var(--size));
+  margin-left: calc(-16px * var(--size));
 }
 
-.boss {
-  left: auto;
-  right: 4px;
+.trail .boss {
+  top: auto;
+  bottom: -16px;
 }
 
 .walker {
   width: calc(36px * var(--size));
   height: calc(44px * var(--size));
-  bottom: 6px;
   overflow: hidden;
   will-change: transform;
 }
@@ -1008,43 +1010,30 @@ section {
   }
 }
 
-.trail [data-item] img {
-  width: 32px;
-  height: 32px;
+.trail [data-item] {
+  width: 100%;
 }
 
-.trail span {
-  position: absolute;
-  left: 50%;
-  z-index: 1;
-  bottom: 44px;
-  color: var(--gold);
-  font-family: var(--pixel);
-  font-size: 22px;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  translate: -100% 0;
+.trail [data-item] img {
+  width: calc(18px * var(--size));
+  height: calc(18px * var(--size));
+  margin: calc(-9px * var(--size)) auto 0;
 }
 
 .trail .taken img {
   opacity: 0;
-}
-
-.trail .taken span {
-  animation: found 1.6s ease-out;
+  animation: found 0.7s ease-out;
 }
 
 @keyframes found {
-  from {
+  40% {
     opacity: 1;
-    transform: translateY(16px);
+    transform: translateY(-26px) scale(1.7);
   }
 
-  40%,
   70% {
     opacity: 1;
-    transform: none;
+    transform: translateY(-26px) scale(1.5);
   }
 }
 
@@ -1133,7 +1122,7 @@ section {
 /* the house goes under the text (same limit as createHouse in js/scenes.js) */
 @media (max-width: 858px) {
   .home {
-    padding-bottom: 540px;
+    padding-bottom: 570px;
   }
 
   .home p {
@@ -1143,7 +1132,9 @@ section {
 
 @media (max-width: 640px) {
   .trail {
-    --size: 1.5;
+    --size: 0.75;
+    right: -3px;
+    height: 220px;
   }
 
   .home {

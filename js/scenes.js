@@ -170,6 +170,10 @@ function createHouse(w, h) {
     const seat = { x: view.x + 60, y: floor - 25 };
     const desk = { x: view.x + 118, y: floor + 3, w: 24 };
     const attic = { x: house.x + house.w / 2 - 21, y: house.y - 34, w: 42, h: 28 };
+    /* the moon, with the villain in front of it */
+    const moon = stacked
+        ? { x: house.x + 22, y: top - 20, r: 11, ray: 18 }
+        : { x: house.x + house.w - 28, y: Math.max(top - 46, 36), r: 19, ray: 31 };
     const chimney = { x: house.x + house.w - 28, y: top - 4 };
 
     /* A shield with a winged bird, a tribute to the adventure games he likes */
@@ -395,11 +399,12 @@ function createHouse(w, h) {
             paint(ctx, '#7f93b8', from + random() * (w - from), y);
         }
 
-        if (stacked) {
-            drawMoon(ctx, house.x + 13, top - 9, 8);
-        } else {
-            drawMoon(ctx, house.x + house.w - 22, Math.max(top - 48, 20), 14);
+        for (let i = 4; i > 0; i--) {
+            drawDisc(ctx, 'rgba(217, 119, 87, 0.1)', moon.x, moon.y, moon.r + i * 3);
         }
+
+        drawDisc(ctx, '#ffc79a', moon.x, moon.y, moon.r);
+        drawDisc(ctx, '#fff1d6', moon.x, moon.y, moon.r - 2);
 
         drawHills(ctx, w, h, '#1c3763', ground - 26, 6, 38);
         drawKingdom(ctx);
@@ -480,6 +485,56 @@ function createHouse(w, h) {
         }
     }
 
+    /* The villain in the sky: a shadow shaped like a spark that eclipses the moon,
+       a wink to the AI that helps him at work */
+    function drawVillain(ctx, t, hits) {
+        const angry = t - hits.last < 0.6;
+        const big = moon.ray > 20;
+        const rays = [1, 0.8, 0.94, 0.74, 1, 0.84, 0.92, 0.78, 0.98, 0.82, 0.9];
+        const core = Math.round(moon.ray * 0.36);
+        const glow = angry || Math.sin(t * 1.6) > 0.6 ? '#ffb07c' : '#d97757';
+
+        [[glow, 1], ['#160d22', 0]].forEach(([color, edge]) => {
+            rays.forEach((size, i) => {
+                const angle = (i / rays.length) * Math.PI * 2 - Math.PI / 2 + Math.sin(t * 0.5) * 0.08;
+                const reach = moon.ray * size * (1 + Math.sin(t * 1.8 + i * 1.9) * 0.06) + edge;
+
+                for (let r = core - 2; r < reach; r++) {
+                    const thick = Math.max(Math.round((big ? 5 : 3) * (1 - r / (moon.ray * 1.35))), 1) + edge * 2;
+                    paint(ctx, color, moon.x + Math.cos(angle) * r - thick / 2 + 0.5, moon.y + Math.sin(angle) * r - thick / 2 + 0.5, thick, thick);
+                }
+            });
+            drawDisc(ctx, color, moon.x, moon.y, core + edge);
+        });
+
+        /* eyes and grin */
+        const blink = t % 5 > 4.8 && !angry;
+        const eye = angry ? '#fff1d6' : '#ff9d3d';
+
+        [-1, 1].forEach((side) => {
+            const x = moon.x + side * (big ? 5 : 3);
+
+            if (blink) {
+                paint(ctx, eye, x - 1, moon.y - 1, 3, 1);
+            } else if (big) {
+                paint(ctx, eye, x - 2, moon.y - 2, 5, 2);
+                paint(ctx, eye, x + side * 2, moon.y - 4, 1, 2);
+                paint(ctx, eye, x + side, moon.y - 3, 1, 1);
+                paint(ctx, '#a8323f', x - side, moon.y - 2, 1, 2);
+            } else {
+                paint(ctx, eye, x - 1, moon.y - 1, 3, 1);
+                paint(ctx, eye, x + side, moon.y - 2, 1, 1);
+            }
+        });
+
+        if (big) {
+            [-4, -2, 0, 2, 4].forEach((x) => paint(ctx, eye, moon.x + x, moon.y + 4 + (x === -4 || x === 4 ? -1 : 0), 1, 2));
+            paint(ctx, eye, moon.x - 3, moon.y + 4, 7, 1);
+        } else {
+            paint(ctx, eye, moon.x - 1, moon.y + 2, 3, 1);
+        }
+    }
+
     function drawSmoke(ctx, t) {
         for (let i = 0; i < 5; i++) {
             const life = (t * 0.22 + i / 5) % 1;
@@ -554,6 +609,7 @@ function createHouse(w, h) {
     return {
         drawBack,
         draw(ctx, t, hits) {
+            drawVillain(ctx, t, hits);
             drawSmoke(ctx, t);
             drawGame(ctx, t);
 
@@ -763,7 +819,7 @@ function createScene(canvas) {
 
 cast.decode().then(() => document.querySelectorAll('.scene').forEach(createScene));
 
-/* The trail: he walks with the page and picks up one item in each section */
+/* The trail, on the right margin: he walks down with the page and picks up one item in each section */
 const trail = document.querySelector('.trail');
 
 if (trail) {
@@ -771,7 +827,7 @@ if (trail) {
     const items = [...trail.querySelectorAll('[data-item]')];
     let start = 0;
     let end = 1;
-    let width = 1;
+    let length = 1;
     let stops = [];
     let lastY = window.scrollY;
     let found = -1;
@@ -796,7 +852,7 @@ if (trail) {
             lastY = y;
         }
 
-        walker.style.transform = `translateX(${Math.round(progress * width)}px) scaleX(${side})`;
+        walker.style.transform = `translateY(${Math.round(progress * length)}px) scaleX(${side})`;
 
         if (count !== found) {
             found = count;
@@ -813,10 +869,10 @@ if (trail) {
         /* he leaves home when most of the room is out of sight */
         start = Math.max(top('projects') - screen * 0.75, document.getElementById('home').offsetHeight * 0.6);
         end = top('contact') - screen * 0.6;
-        width = trail.clientWidth - walker.offsetWidth;
+        length = trail.clientHeight - walker.offsetHeight;
         stops = items.map((item) => Math.max((top(item.dataset.item) - screen * 0.35 - start) / (end - start), 0.06));
         items.forEach((item, i) => {
-            item.style.transform = `translateX(${Math.round(stops[i] * width + walker.offsetWidth * 0.6)}px)`;
+            item.style.transform = `translateY(${Math.round(stops[i] * length + walker.offsetHeight * 0.6)}px)`;
         });
         place();
     }
